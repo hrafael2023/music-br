@@ -18,6 +18,31 @@
 
   function ls(fn) { try { return fn(); } catch (e) { return null; } }
 
+  /* localStorage tem uns 5 MB: o cache de pastas dos discos ("mbr-p:") pode encher tudo e fazer as outras
+     gravações falharem (login, conexão automática). gravar() abre espaço apagando as pastas mais antigas. */
+  var MAX_PASTAS = 500;
+  function liberarEspaco(manter) {
+    var itens = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(CHAVE_PASTA) === 0) {
+        var t = 0;
+        try { t = JSON.parse(localStorage.getItem(k)).t || 0; } catch (e) { /* item estragado: sai primeiro */ }
+        itens.push([t, k]);
+      }
+    }
+    itens.sort(function (a, b) { return a[0] - b[0]; });
+    var tirar = manter == null ? Math.ceil(itens.length / 2) : Math.max(0, itens.length - manter);
+    itens.slice(0, tirar).forEach(function (x) { localStorage.removeItem(x[1]); });
+    return tirar;
+  }
+  function gravar(chave, valor) {
+    try { localStorage.setItem(chave, valor); return true; } catch (e) { /* cheio: abre espaço */ }
+    try { liberarEspaco(); localStorage.setItem(chave, valor); return true; } catch (e) { /* ainda cheio */ }
+    try { liberarEspaco(0); localStorage.setItem(chave, valor); return true; } catch (e) { return false; }
+  }
+  ls(function () { liberarEspaco(MAX_PASTAS); }); // ao abrir: guarda só as pastas mais recentes
+
   (function lerToken() {
     var t = ls(function () { return JSON.parse(localStorage.getItem(CHAVE_TOKEN)); });
     if (t && t.exp > Date.now() + 60e3) { token = t.token; expira = t.exp; }
@@ -57,7 +82,7 @@
   }
   function renovarAuto() {
     var a = auto();
-    if (!a) return Promise.reject(Object.assign(new Error("Conecte o Drive."), { semLogin: true }));
+    if (!a) return Promise.reject(Object.assign(new Error("A conexão automática não está configurada neste aparelho."), { semLogin: true }));
     if (renovando) return renovando;
     renovando = fetch(a.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ chave: a.chave }) })
       .then(function (r) {
@@ -69,7 +94,7 @@
         if (!j.token) throw new Error("O script não devolveu o acesso. Rode a função autorizar() no editor do Apps Script.");
         token = j.token;
         expira = Date.now() + Math.max(30, Number(j.expira_em) || 1800) * 1000;
-        ls(function () { localStorage.setItem(CHAVE_TOKEN, JSON.stringify({ token: token, exp: expira, auto: 1 })); });
+        gravar(CHAVE_TOKEN, JSON.stringify({ token: token, exp: expira, auto: 1 }));
         avisar();
         return true;
       });
@@ -79,7 +104,9 @@
   }
   function configurarAuto(url, chave) {
     if (!url) { ls(function () { localStorage.removeItem(CHAVE_AUTO); }); agendarFim(); return Promise.resolve(false); }
-    ls(function () { localStorage.setItem(CHAVE_AUTO, JSON.stringify({ url: url, chave: chave })); });
+    if (!gravar(CHAVE_AUTO, JSON.stringify({ url: url, chave: chave })) || !auto()) {
+      return Promise.reject(new Error("Não consegui guardar a configuração neste aparelho: o armazenamento do navegador está cheio ou bloqueado (navegação anônima?)."));
+    }
     return renovarAuto();
   }
   // no celular o relógio do site para com a tela apagada: confere de novo ao voltar
@@ -122,7 +149,7 @@
           token = r.access_token;
           memoFilhos = {}; memoDisco = {}; memoCapa = {}; // outra conta pode ver outras pastas
           expira = Date.now() + (Number(r.expires_in) || 3600) * 1000;
-          ls(function () { localStorage.setItem(CHAVE_TOKEN, JSON.stringify({ token: token, exp: expira })); });
+          gravar(CHAVE_TOKEN, JSON.stringify({ token: token, exp: expira }));
           avisar(); ok();
         };
         cliente.error_callback = function (e) { erro(new Error(e && e.type === "popup_closed" ? "Login cancelado." : "Login não concluído.")); };
@@ -273,7 +300,7 @@
     // só vale o que foi achado (um "não achei" antigo pode ser de antes de a conta ter acesso à pasta)
     if (salvo && util(salvo.v) && salvo.t > Date.now() - VALIDADE_PASTA) return (memoDisco[d.id] = Promise.resolve(salvo.v));
     memoDisco[d.id] = acharPastaDisco(d).then(function (p) { return p ? conteudo(p) : null; }).then(function (v) {
-      if (util(v) && !semGuardar) ls(function () { localStorage.setItem(CHAVE_PASTA + d.id, JSON.stringify({ t: Date.now(), v: v })); });
+      if (util(v) && !semGuardar) ls(function () { gravar(CHAVE_PASTA + d.id, JSON.stringify({ t: Date.now(), v: v })); });
       else { ls(function () { localStorage.removeItem(CHAVE_PASTA + d.id); }); setTimeout(function () { delete memoDisco[d.id]; }, 0); }
       return v;
     }, function (e) { delete memoDisco[d.id]; throw e; });
