@@ -51,10 +51,14 @@ def mb():
     print("\n=== MUSICBRAINZ / WIKIDATA ===")
     print("álbuns casados:", pc(sum(1 for x in al if x["mb"]), len(al)), "· erros de consulta:", sum(1 for x in al if x.get("erro")))
     print("  com ano igual ao da planilha:", sum(1 for x in al if x["mb"] and x["mb"]["ano_confere"]))
-    print("artistas (sem VA) achados:", pc(com(lambda v: True), len(validos)))
+    print("artistas (sem VA) achados:", pc(com(lambda v: True), len(validos)),
+          "· no MusicBrainz:", com(lambda v: v.get("mbid")), "· só no Wikidata:", com(lambda v: v.get("fonte") == "wikidata"))
+    print("  casados por parte do nome (duplas/parcerias):", com(lambda v: v.get("parcial")))
+    print("  álbuns achados pela discografia do artista:", sum(1 for x in al if x["mb"] and x["mb"].get("via") == "discografia"))
     print("  com Wikidata:", pc(com(lambda v: v.get("wikidata")), len(validos)))
     print("  com local de nascimento/formação:", pc(com(lambda v: v.get("lugar")), len(validos)))
-    print("  com estado (UF):", pc(com(lambda v: v.get("uf")), len(validos)))
+    print("  com estado (UF):", pc(com(lambda v: v.get("uf")), len(validos)),
+          "· pela área do MusicBrainz:", com(lambda v: v.get("uf_via") == "area-musicbrainz"))
     print("  com área de origem (MusicBrainz):", pc(com(lambda v: v.get("area_inicio")), len(validos)))
     print("  UFs encontradas:", collections.Counter(v["uf"] for v in validos if v and v.get("uf")).most_common(12))
 

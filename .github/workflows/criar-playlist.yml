@@ -1,0 +1,51 @@
+name: Criar playlist
+
+# Chamado pelo campo "Criar playlist" do site: o Claude interpreta o pedido em
+# linguagem natural e o scripts/playlist.py monta a playlist com o acervo.
+# Precisa do segredo ANTHROPIC_API_KEY no repositório (Settings → Secrets → Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "pedido em linguagem natural"
+        required: true
+      ref:
+        description: "código do pedido (o site usa para achar o resultado)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: escreve-no-repo
+  cancel-in-progress: false
+
+jobs:
+  criar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar o SDK da Anthropic
+        run: pip install -q "anthropic<2"
+      - name: Criar playlist
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEDIDO: ${{ inputs.pedido }}
+          REF: ${{ inputs.ref }}
+        run: python3 scripts/playlist_ia.py
+      - name: Commit
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          if git diff --quiet -- data/playlists.json; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/playlists.json
+          git commit -q -m "Playlist pedida pelo site ($REF)"
+          git pull --rebase -q origin main && git push

@@ -87,13 +87,17 @@ def escolher(faixas, a):
         ufs = {norm(u) for u in a.uf.split(",")}
         pool = [f for f in pool if norm(f["uf"]) in ufs]
     if a.estilo:
-        pool = [f for f in pool if norm(f["estilo"]) == norm(a.estilo)]
+        estilos = {norm(e) for e in a.estilo.split(",")}
+        pool = [f for f in pool if norm(f["estilo"]) in estilos]
     if a.artista:
         alvo = {norm(x) for x in a.artista.split(",")}
         pool = [f for f in pool if norm(f["artista"]) in alvo]
     if a.titulo_tem:
         r = re.compile(a.titulo_tem, re.I)
         pool = [f for f in pool if r.search(f["titulo"] or "")]
+    if getattr(a, "palavras", None):  # qualquer uma das palavras no nome da música (sem acento, sem maiúscula)
+        ws = [norm(w) for w in a.palavras if norm(w)]
+        pool = [f for f in pool if any(w in norm(f["titulo"]) for w in ws)]
     pool = [f for f in pool if f["dur"] and 60 <= f["dur"] <= 600]  # sem vinhetas nem faixas enormes
     random.Random(a.semente).shuffle(pool)
     out, por_artista, por_disco, total = [], {}, set(), 0
@@ -114,6 +118,32 @@ def escolher(faixas, a):
     return out
 
 
+def montar(a, j=None):
+    """Escolhe as faixas e grava a playlist; devolve (playlist, total_em_segundos). a: argparse ou SimpleNamespace."""
+    j = j or ler_playlists()
+    if a.semente is None:
+        a.semente = int(time.time())
+    faixas = escolher(acervo(), a)
+    if not faixas:
+        return None, 0
+    pid = a.id or slug(a.titulo)
+    existentes = {p["id"] for p in j["playlists"]}
+    base, k = pid, 2
+    while pid in existentes and not a.id:
+        pid, k = f"{base}-{k}", k + 1
+    pl = {
+        "id": pid, "titulo": a.titulo, "descricao": a.descricao, "pedido": a.pedido,
+        "criada": time.strftime("%Y-%m-%d"), "capa": {"tipo": "mosaico"},
+        "faixas": [{k: f[k] for k in ("arq", "disco", "titulo", "artista", "dur")} for f in faixas],
+    }
+    for extra in ("ref", "aviso"):
+        if getattr(a, extra, None):
+            pl[extra] = getattr(a, extra)
+    j["playlists"] = [p for p in j["playlists"] if p["id"] != pid] + [pl]
+    gravar_playlists(j)
+    return pl, sum(f["dur"] or 0 for f in faixas)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--titulo")
@@ -122,7 +152,7 @@ def main():
     ap.add_argument("--id", help="endereço da playlist (padrão: tirado do título)")
     ap.add_argument("--anos", help="ex.: 1980-1985")
     ap.add_argument("--uf", help="estados separados por vírgula")
-    ap.add_argument("--estilo")
+    ap.add_argument("--estilo", help="estilos separados por vírgula (MPB, ROCK-BRASIL...)")
     ap.add_argument("--artista", help="artistas separados por vírgula")
     ap.add_argument("--titulo-tem", help="expressão no nome da música")
     ap.add_argument("--n", type=int, default=30)
@@ -142,25 +172,10 @@ def main():
         return
     if not a.titulo:
         ap.error("--titulo é obrigatório")
-    if a.semente is None:
-        a.semente = int(time.time())
-    faixas = escolher(acervo(), a)
-    if not faixas:
+    pl, total = montar(a, j)
+    if not pl:
         raise SystemExit("Nenhuma faixa atende a esse pedido com o catálogo atual.")
-    pid = a.id or slug(a.titulo)
-    existentes = {p["id"] for p in j["playlists"]}
-    base, k = pid, 2
-    while pid in existentes and not a.id:
-        pid, k = f"{base}-{k}", k + 1
-    pl = {
-        "id": pid, "titulo": a.titulo, "descricao": a.descricao, "pedido": a.pedido,
-        "criada": time.strftime("%Y-%m-%d"), "capa": {"tipo": "mosaico"},
-        "faixas": [{k: f[k] for k in ("arq", "disco", "titulo", "artista", "dur")} for f in faixas],
-    }
-    j["playlists"] = [p for p in j["playlists"] if p["id"] != pid] + [pl]
-    gravar_playlists(j)
-    total = sum(f["dur"] or 0 for f in faixas)
-    print(f"playlist '{a.titulo}' ({pid}): {len(faixas)} músicas, {total // 60} min")
+    print(f"playlist '{a.titulo}' ({pl['id']}): {len(pl['faixas'])} músicas, {total // 60} min")
 
 
 if __name__ == "__main__":

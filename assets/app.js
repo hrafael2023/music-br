@@ -110,10 +110,104 @@
   function paginaPlaylists() {
     var pls = DB.playlists.slice().reverse(); // mais novas primeiro
     app.innerHTML = '<section class="painel-box"><div class="secao-topo"><div><h2>' + n(pls.length) + (pls.length === 1 ? " Playlist" : " Playlists") + "</h2></div></div>" +
+      '<form class="pl-criar" id="pl-criar" autocomplete="off"><label class="rotulo" for="pl-pedido">Criar playlist</label>' +
+      '<div class="pl-criar-linha"><textarea id="pl-pedido" rows="2" maxlength="500" placeholder="Peça do seu jeito. Ex.: 30 músicas dos anos 80 de artistas da Bahia; 45 minutos de rock brasileiro em ordem cronológica"></textarea>' +
+      '<button type="submit" class="btn" id="pl-criar-btn">Criar</button></div>' +
+      '<div id="pc-token-box" class="dlg-token" hidden><label>Token do GitHub <small>(o mesmo do botão de atualizar)</small>' +
+      '<input id="pc-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label></div>' +
+      '<p class="pc-status" id="pc-status" role="status"></p></form>' +
       (pls.length ? avisoDrive("Entre com a conta Google que tem acesso à pasta MUSICBR para ver as capas e ouvir as playlists.") +
         '<div class="grade-capas">' + pls.map(cardPl).join("") + "</div>"
-        : '<div class="vazio">Nenhuma playlist ainda. Peça uma ao Claude (por exemplo, "30 músicas de 1980 a 1985") e ela aparece aqui.</div>') + "</section>";
+        : '<div class="vazio">Nenhuma playlist ainda. Escreva um pedido acima e ela aparece aqui.</div>') + "</section>";
+    ligarCriar();
     hidratarCapas();
+  }
+
+  /* criar playlist em linguagem natural: roda a Action "Criar playlist" (o Claude interpreta o pedido),
+     acompanha até o fim e espera o site publicar a playlist nova */
+  var criando = null; // { pedido, status, tipo } enquanto um pedido está em andamento
+  function statusCriar(t, tipo) {
+    if (criando) { criando.status = t; criando.tipo = tipo; }
+    var el = $("#pc-status");
+    if (el) { el.textContent = t; el.className = "pc-status " + (tipo || ""); }
+  }
+  function ligarCriar() {
+    var form = $("#pl-criar");
+    if (!form) return;
+    $("#pc-token-box").hidden = !!tokenGH();
+    if (criando) {
+      $("#pl-pedido").value = criando.pedido;
+      $("#pl-criar-btn").disabled = true;
+      statusCriar(criando.status, criando.tipo);
+    }
+    $("#pl-pedido").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (criando) return;
+      var pedido = $("#pl-pedido").value.trim();
+      if (pedido.length < 4) return statusCriar("Escreva o que você quer ouvir.", "erro");
+      criarPlaylist(pedido);
+    });
+  }
+  async function criarPlaylist(pedido) {
+    var token = tokenGH() || ($("#pc-token") ? $("#pc-token").value.trim() : "");
+    if (!token) { $("#pc-token-box").hidden = false; $("#pc-token").focus(); return statusCriar("Cole o token do GitHub para criar.", "erro"); }
+    var ref = Math.random().toString(36).slice(2, 10);
+    criando = { pedido: pedido, status: "", tipo: "" };
+    if ($("#pl-criar-btn")) $("#pl-criar-btn").disabled = true;
+    try {
+      statusCriar("Enviando o pedido…");
+      var inicio = new Date(Date.now() - 10000).toISOString();
+      var d = await ghApi("actions/workflows/criar-playlist.yml/dispatches", token, { method: "POST", body: JSON.stringify({
+        ref: "main", inputs: { pedido: pedido, ref: ref }, return_run_details: true }) });
+      if (d.status === 403 || d.status === 404) throw Object.assign(new Error("O token não tem permissão para rodar ações no music-br (Actions: Read and write)."), { token: true });
+      if (!d.ok) throw new Error("GitHub respondeu " + d.status + ".");
+      ls(function () { localStorage.setItem(CHAVE_GH, token); });
+      if ($("#pc-token-box")) $("#pc-token-box").hidden = true;
+      var runId = null;
+      try { runId = (await d.json()).workflow_run_id || null; } catch (e) { /* sem corpo: acha pela lista */ }
+      var t0 = Date.now(), run = null;
+      while (Date.now() - t0 < 8 * 60 * 1000) {
+        await espera(4000);
+        var seg = Math.round((Date.now() - t0) / 1000);
+        if (runId) run = await (await ghApi("actions/runs/" + runId, token)).json();
+        else {
+          var l = await (await ghApi("actions/workflows/criar-playlist.yml/runs?event=workflow_dispatch&per_page=1&created=%3E%3D" + encodeURIComponent(inicio), token)).json();
+          run = (l.workflow_runs || [])[0] || null;
+          if (run) runId = run.id;
+        }
+        statusCriar(run && run.status !== "queued" ? "O Claude está montando a playlist… " + seg + "s" : "Na fila do GitHub… " + seg + "s");
+        if (run && run.status === "completed") break;
+      }
+      if (!run || run.status !== "completed") throw new Error("Está demorando mais que o normal. Confira a aba Actions do repositório.");
+      if (run.conclusion !== "success") throw new Error("A criação falhou (" + run.conclusion + "). Detalhes: " + run.html_url);
+      // a Action terminou: espera o site publicar a playlist (ou o motivo da falha)
+      var t1 = Date.now();
+      while (Date.now() - t1 < 5 * 60 * 1000) {
+        statusCriar("Publicando… " + Math.round((Date.now() - t1) / 1000) + "s");
+        await espera(5000);
+        var j = null;
+        try { j = await (await fetch("data/playlists.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch (e) { continue; }
+        var falha = (j.falhas || []).filter(function (f) { return f.ref === ref; })[0];
+        if (falha) throw new Error(falha.motivo);
+        var nova = (j.playlists || []).filter(function (p) { return p.ref === ref; })[0];
+        if (nova) {
+          DB.playlists = aplicarPendentes(j.playlists);
+          criando = null;
+          location.hash = "#/playlist/" + encodeURIComponent(nova.id);
+          return;
+        }
+      }
+      throw new Error("A playlist foi criada, mas o site ainda não publicou. Recarregue a página em um minuto.");
+    } catch (e) {
+      if (e.token) { ls(function () { localStorage.removeItem(CHAVE_GH); }); if ($("#pc-token-box")) { $("#pc-token-box").hidden = false; $("#pc-token").value = ""; } }
+      var msg = e.message;
+      criando = null;
+      statusCriar(msg, "erro");
+      if ($("#pl-criar-btn")) $("#pl-criar-btn").disabled = false;
+    }
   }
   function paginaPlaylist(id) {
     var pl = acharPl(id);
@@ -123,6 +217,8 @@
       '<section class="painel-box"><div class="ficha"><div class="ficha-capa">' + capaPl(pl) + '</div><div class="ficha-info">' +
       '<span class="rotulo">Playlist</span><h1>' + esc(pl.titulo) + "</h1>" +
       (pl.descricao ? '<p class="pl-desc">' + esc(pl.descricao) + "</p>" : "") +
+      (pl.pedido ? '<p class="pl-pedido">Pedido: “' + esc(pl.pedido) + "”</p>" : "") +
+      (pl.aviso ? '<p class="pl-aviso">' + esc(pl.aviso) + "</p>" : "") +
       '<div class="meta"><span>' + n(itens.length) + (itens.length === 1 ? " música" : " músicas") + "</span><span>" + duracaoTotal(totalPl(pl)) + "</span>" +
       (data ? "<span>criada em " + data + "</span>" : "") + "</div>" +
       '<div class="acoes"><button type="button" class="btn" id="pl-ouvir">▶ Ouvir a playlist</button>' +
