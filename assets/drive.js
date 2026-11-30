@@ -21,9 +21,27 @@
   (function lerToken() {
     var t = ls(function () { return JSON.parse(localStorage.getItem(CHAVE_TOKEN)); });
     if (t && t.exp > Date.now() + 60e3) { token = t.token; expira = t.exp; }
+    else if (t) ls(function () { localStorage.removeItem(CHAVE_TOKEN); });
   })();
 
-  function avisar() { ouvintes.forEach(function (f) { try { f(conectado()); } catch (e) {} }); }
+  function avisar() { agendarFim(); ouvintes.forEach(function (f) { try { f(conectado()); } catch (e) {} }); }
+
+  // o login do Google vence em 1 hora: avisa o site na hora em que vence (o botão volta a "Conectar Drive")
+  var tFim = null;
+  function vencer() {
+    if (!token || conectado()) return agendarFim();
+    token = null; expira = 0;
+    ls(function () { localStorage.removeItem(CHAVE_TOKEN); });
+    avisar();
+  }
+  function agendarFim() {
+    clearTimeout(tFim);
+    if (token) tFim = setTimeout(vencer, Math.max(0, expira - 30e3 - Date.now()) + 500);
+  }
+  // no celular o relógio do site para com a tela apagada: confere de novo ao voltar
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) vencer(); });
+  window.addEventListener("focus", vencer);
+  agendarFim(); // token guardado de uma visita anterior
   function configurado() { return !!CFG.googleClientId; }
   function conectado() { return !!token && expira > Date.now() + 30e3; }
 
