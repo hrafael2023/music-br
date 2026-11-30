@@ -576,9 +576,30 @@
       }).join("") + "</div></section>";
   }
 
-  function paginaArtista(nome) {
-    var ds = (DB.artistas[nome] || []).slice().sort(function (a, b) { return (a.ano || 9999) - (b.ano || 9999) || a.disco.localeCompare(b.disco, "pt-BR"); });
-    if (!ds.length) { app.innerHTML = '<div class="vazio">Artista não encontrado.</div>'; return; }
+  // mesmas ordens da página Discos
+  var ORDENS = [["recentes", "Inseridos por último"], ["artista", "Artista (A–Z)"], ["disco", "Disco (A–Z)"], ["ano", "Mais novos"], ["antigos", "Mais antigos"], ["faixas", "Mais faixas"]];
+  function comparador(ordem) {
+    return {
+      recentes: function (a, b) { return b.ordem - a.ordem; },
+      artista: function (a, b) { return a.artista.localeCompare(b.artista, "pt-BR") || (a.ano || 0) - (b.ano || 0); },
+      disco: function (a, b) { return a.disco.localeCompare(b.disco, "pt-BR"); },
+      ano: function (a, b) { return (b.ano || 0) - (a.ano || 0) || a.artista.localeCompare(b.artista, "pt-BR"); },
+      antigos: function (a, b) { return (a.ano || 9999) - (b.ano || 9999) || a.artista.localeCompare(b.artista, "pt-BR"); },
+      faixas: function (a, b) { return b.musicas - a.musicas; }
+    }[ordem] || function () { return 0; };
+  }
+  function ordemTipos(a, b) { return a === "ÁLBUM" ? -1 : b === "ÁLBUM" ? 1 : a.localeCompare(b); }
+
+  function paginaArtista(nome, params) {
+    params = params || new URLSearchParams();
+    var todos = DB.artistas[nome] || [];
+    if (!todos.length) { app.innerHTML = '<div class="vazio">Artista não encontrado.</div>'; return; }
+    var tipo = params.get("tipo") || "", ordem = params.get("ordem") || "recentes";
+    var ds = todos.slice().sort(function (a, b) { return (a.ano || 9999) - (b.ano || 9999) || a.disco.localeCompare(b.disco, "pt-BR"); });
+    var tiposArtista = {};
+    todos.forEach(function (d) { tiposArtista[d.tipo] = 1; });
+    var mostrados = todos.filter(function (d) { return !tipo || d.tipo === tipo; }).sort(comparador(ordem));
+    function opt(v, r, atual) { return '<option value="' + esc(v) + '"' + (v === atual ? " selected" : "") + ">" + esc(r) + "</option>"; }
     var mus = ds.reduce(function (t, d) { return t + d.musicas; }, 0);
     var anos = ds.filter(function (d) { return d.ano; }).map(function (d) { return d.ano; });
     var letra = norm(nome).charAt(0).toUpperCase();
@@ -588,8 +609,21 @@
       '<section class="painel-box"><div class="ficha-info"><span class="rotulo">Artista</span><h1>' + esc(nome) + "</h1></div>" +
       '<div class="ficha-dados"><div><b>' + n(ds.length) + "</b><span>" + (ds.length === 1 ? "disco" : "discos") + "</span></div><div><b>" + n(mus) + "</b><span>músicas</span></div>" +
       "<div><b>" + (periodo || "—") + "</b><span>período</span></div><div><b>" + n(ds.filter(function (d) { return d.tipo === "ÁLBUM"; }).length) + "</b><span>álbuns</span></div></div></section>" +
-      '<section class="painel-box"><div class="secao-topo"><div><span class="rotulo">Por ano de lançamento</span><h2>Discografia</h2></div></div>' + avisoDrive() +
-      '<div class="grade-capas">' + ds.map(function (d, i) { return card(d, true, i); }).join("") + "</div></section>";
+      '<section class="painel-box"><div class="secao-topo"><div><h2>Discografia</h2></div></div>' +
+      '<div class="filtros">' +
+      '<select id="a-tipo" aria-label="Tipo">' + opt("", "Todos os tipos", tipo) + Object.keys(tiposArtista).sort(ordemTipos).map(function (k) { return opt(k, k, tipo); }).join("") + "</select>" +
+      '<select id="a-ordem" aria-label="Ordem">' + ORDENS.filter(function (o) { return o[0] !== "artista"; }).map(function (o) { return opt(o[0], o[1], ordem); }).join("") + "</select>" +
+      "</div>" + avisoDrive() +
+      (mostrados.length ? '<div class="grade-capas">' + mostrados.map(function (d, i) { return card(d, true, i); }).join("") + "</div>"
+        : '<div class="vazio">Nenhum disco desse tipo.</div>') + "</section>";
+    function ir(mud) {
+      var p = new URLSearchParams(params);
+      Object.keys(mud).forEach(function (k) { if (mud[k]) p.set(k, mud[k]); else p.delete(k); });
+      var qs = p.toString();
+      location.hash = urlArtista(nome) + (qs ? "?" + qs : "");
+    }
+    $("#a-tipo").onchange = function () { ir({ tipo: this.value }); };
+    $("#a-ordem").onchange = function () { ir({ ordem: this.value === "recentes" ? "" : this.value }); };
     hidratarCapas();
   }
 
@@ -949,7 +983,7 @@
     if (seg[0] !== "discos") $("#q").value = "";
     if (seg[0] === "discos") paginaDiscos(params);
     else if (seg[0] === "artistas") paginaArtistas(params);
-    else if (seg[0] === "artista") paginaArtista(decodeURIComponent(seg.slice(1).join("/")));
+    else if (seg[0] === "artista") paginaArtista(decodeURIComponent(seg.slice(1).join("/")), params);
     else if (seg[0] === "disco") paginaDisco(seg[1]);
     else if (seg[0] === "numeros") paginaNumeros(params);
     else if (seg[0] === "playlists") paginaPlaylists();
@@ -962,7 +996,10 @@
   window.addEventListener("hashchange", function () {
     var h = location.hash || "#/";
     if (pilha.length > 1 && pilha[pilha.length - 2] === h) pilha.pop(); else pilha.push(h);
-    rota(); if (!/^#\/discos/.test(location.hash)) window.scrollTo(0, 0); });
+    var caminho = h.split("?")[0], mesmaPagina = caminho === ultimoCaminho; // só mudou filtro/ordem: não volta ao topo
+    ultimoCaminho = caminho;
+    rota(); if (!/^#\/discos/.test(location.hash) && !mesmaPagina) window.scrollTo(0, 0); });
+  var ultimoCaminho = (location.hash || "#/").split("?")[0];
 
   document.addEventListener("submit", function (e) {
     var form = e.target;
