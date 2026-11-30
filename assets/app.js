@@ -1006,6 +1006,7 @@
       if (li) li.classList.add("carregando-faixa");
       $("#pl-sub").textContent = "carregando… · " + art;
       full.classList.add("baixando");
+      trocando = true; // até a próxima faixa carregar, ignora a posição da anterior (o pause ainda avisa a posição antiga)
       audio.pause(); // a música anterior para na hora
       zerarTempo();
       // toca enquanto baixa (service worker); sem ele, baixa o arquivo inteiro antes
@@ -1124,7 +1125,10 @@
       ["#pl-t", "#pl-d", "#full-t", "#full-d"].forEach(function (s) { $(s).textContent = "0:00"; });
       [$("#pl-pos"), $("#full-pos")].forEach(function (el) { el.value = 0; el.style.setProperty("--pos", "0%"); });
     }
+    var trocando = false;
+    audio.addEventListener("loadedmetadata", function () { trocando = false; });
     audio.addEventListener("timeupdate", function () {
+      if (trocando) return;
       var t = fmtT(audio.currentTime), d = fmtT(audio.duration);
       $("#pl-t").textContent = t; $("#pl-d").textContent = d;
       $("#full-t").textContent = t; $("#full-d").textContent = d;
