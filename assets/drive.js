@@ -185,10 +185,28 @@
     return fetch(url, { headers: cab }).then(function (r) {
       if (r.status === 401 && auto() && !repetida) { token = null; return renovarAuto().then(function () { return chamar(url, modo, extras, true); }); }
       if (r.status === 401) { token = null; ls(function () { localStorage.removeItem(CHAVE_TOKEN); }); avisar(); throw Object.assign(new Error("O login expirou. Conecte de novo."), { semLogin: true }); }
-      if (r.status === 403 || r.status === 404) throw Object.assign(new Error("Sem acesso a esse arquivo no Drive."), { semAcesso: true });
+      if (r.status === 403 || r.status === 404) return r.text().then(function (t) { throw erroDeAcesso(r.status, t); });
       if (!r.ok) throw new Error("O Drive respondeu " + r.status + ".");
       return modo === "buffer" ? r.arrayBuffer() : modo ? r.blob() : r.json();
     });
+  }
+
+  // explica a recusa do Drive pelo motivo que ele devolve (antes era sempre "Sem acesso a esse arquivo")
+  function erroDeAcesso(status, corpo) {
+    var e = {};
+    try { e = (JSON.parse(corpo).error) || {}; } catch (x) { /* corpo sem JSON */ }
+    var motivo = ((e.errors || [])[0] || {}).reason || (e.details || []).map(function (d) { return d.reason; }).filter(Boolean)[0] || "";
+    var msg;
+    if (/accessNotConfigured|SERVICE_DISABLED/i.test(motivo + " " + (e.message || ""))) {
+      msg = "A API do Google Drive está desligada no projeto do script de conexão automática. No Apps Script, vá em Serviços (+), adicione \"Drive API\" e salve.";
+    } else if (/insufficient/i.test(motivo + " " + (e.message || ""))) {
+      msg = "O acesso não tem permissão de leitura do Drive. No Apps Script, confira o appsscript.json e rode autorizar() de novo.";
+    } else if (status === 404) {
+      msg = "O Drive não achou este arquivo para a conta conectada" + (auto() ? " (a do script de conexão automática)" : "") + ". Confira se essa conta tem acesso à pasta MUSICBR.";
+    } else {
+      msg = "O Drive recusou o acesso" + (e.message ? ": " + e.message : ".");
+    }
+    return Object.assign(new Error(msg), { semAcesso: true, motivo: motivo, status: status });
   }
 
   function listar(q, campos) {

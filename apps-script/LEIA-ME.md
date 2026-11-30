@@ -15,7 +15,8 @@ fica conectado sem pedir login de novo.
 3. Volte ao **Editor**:
    - em `Código.gs`, apague tudo e cole o conteúdo de [`Codigo.gs`](Codigo.gs);
    - em `appsscript.json`, apague tudo e cole o conteúdo de [`appsscript.json`](appsscript.json);
-   - salve (ícone de disquete).
+   - salve (ícone de disquete);
+   - em **Serviços** (o **+** ao lado de "Serviços", na barra da esquerda), adicione **Drive API** (versão v3). Isso liga a API do Drive no projeto do script; sem ela, o site mostra "A API do Google Drive está desligada".
 4. **Chave:** no site, clique no botão do Drive (ou abra o endereço do site com `#/drive` no final) e clique em **Gerar**. Copie a chave e deixe essa janela aberta.
    No Apps Script, vá em **Configurações do projeto → Propriedades do script → Adicionar propriedade do script**: nome `CHAVE`, valor = a chave copiada. Salve.
 5. **Autorizar:** no Editor, escolha a função `autorizar` na barra de cima e clique em **Executar**. O Google pede permissão:
