@@ -254,9 +254,72 @@
      "dur": 178
     }
    ]
+  },
+  {
+   "id": "futebol-das-gerais",
+   "titulo": "Futebol das Gerais",
+   "descricao": "Músicas com temas de futebol no título, de artistas nascidos ou formados em Minas Gerais.",
+   "pedido": "playlist de musicas de futebol, de artistas de Minas Gerais",
+   "criada": "2026-11-30",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1Rn_AU9retRbjmalY2m5Ba8wmUsXIM91L",
+     "disco": "4f7d5d56",
+     "titulo": "Urutu Cruzeiro",
+     "artista": "Tião Carreiro & Pardinho",
+     "dur": 195
+    },
+    {
+     "arq": "1z9ANHqoNFkzVcbDgW3XvOyLKoARw5uHl",
+     "disco": "efd61a1e",
+     "titulo": "Episcopal Disgrace",
+     "artista": "Impurity",
+     "dur": 244
+    },
+    {
+     "arq": "1_OeG8YXDkl6A-aU24JEpQwIX7H9xaE4p",
+     "disco": "108d3dd2",
+     "titulo": "veveco panelas e canelas",
+     "artista": "Fernando Brant",
+     "dur": 217
+    },
+    {
+     "arq": "1X2H9MD7a9EV3VnYE1ObufMnrMluHC1lp",
+     "disco": "8898fded",
+     "titulo": "Futebol Do Amor",
+     "artista": "Noite Ilustrada",
+     "dur": 204
+    },
+    {
+     "arq": "1m977DmuxKZSBrmMVkaZISGLpO8ONPI4n",
+     "disco": "d06a1edd",
+     "titulo": "Bola de Meia, Bola de Gude",
+     "artista": "14 Bis",
+     "dur": 178
+    },
+    {
+     "arq": "1EQBIzOhmrGk6vjl3hsWQv_2Rksc5xn0d",
+     "disco": "101716c4",
+     "titulo": "Peço Paz",
+     "artista": "Wanderléa",
+     "dur": 142
+    },
+    {
+     "arq": "1n_OUUXV5Pz9Xs1RNrUO4xFlWxzDKWXBl",
+     "disco": "3f3a19a6",
+     "titulo": "Artilheiro Do Amor",
+     "artista": "Só Pra Contrariar",
+     "dur": 276
+    }
+   ],
+   "ref": "6e4k8nmu",
+   "aviso": "Não há letras no acervo: o tema futebol foi buscado só nos títulos das músicas. O estado de origem é conhecido só para parte dos artistas; os demais ficaram de fora."
   }
  ],
- "atualizado": "2026-11-30T02:46:04Z",
+ "atualizado": "2026-11-30T22:34:50Z",
  "falhas": [
   {
    "ref": "hdn41of1",
