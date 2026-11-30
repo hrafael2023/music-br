@@ -122,7 +122,7 @@ def _get(url, espera):
                 return json.load(r)
         except urllib.error.HTTPError as e:
             _ultimo[0] = time.time()
-            if e.code in (503, 429, 502, 500):
+            if e.code == 429 or e.code >= 500:  # ocupado, fora do ar, tempo esgotado (522 do Cloudflare)…
                 STATS["ocupado"] += 1
                 time.sleep(ESPERAS_OCUPADO[t])
                 continue
