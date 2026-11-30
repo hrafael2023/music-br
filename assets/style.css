@@ -583,3 +583,11 @@ footer .in { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .pl-criar .dlg-token label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--texto-2); }
 .pl-criar .dlg-token label small { font-weight: 400; color: var(--texto-3); }
 .pl-criar .dlg-token input { border: 1px solid var(--linha-forte); background: var(--painel); color: var(--texto); border-radius: var(--raio); padding: 9px 10px; font: 14px var(--fonte); }
+
+/* página do artista: "Ouvir tudo" (aleatório) */
+.acoes-artista { margin-top: 18px; align-items: center; }
+.acoes-artista .btn svg.ic-aleatorio { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acoes-artista .btn:disabled { opacity: .65; cursor: default; }
+.acoes-msg { font-size: 13px; color: var(--texto-3); }
+.acoes-msg.erro { color: #b42318; }
+:root[data-tema="escuro"] .acoes-msg.erro { color: #ff8a80; }
