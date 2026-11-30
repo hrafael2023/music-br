@@ -96,28 +96,37 @@ def get(url, espera=1.25):
     return r
 
 
+# "servidor ocupado" (503) do MusicBrainz é um limite geral, dividido com outros usuários: um pedido repetido
+# pouco depois costuma passar. Esperas curtas, crescendo só se as recusas continuarem (antes: 5 s, 10 s, 15 s…).
+ESPERAS_OCUPADO = [2, 2, 3, 3, 4, 6, 8, 10, 15, 20]
+STATS = {"ocupado": 0, "erro_rede": 0, "pedidos": 0}
+
+
 def _get(url, espera):
-    for t in range(6):
+    for t in range(len(ESPERAS_OCUPADO)):
         if "musicbrainz.org" in url:
             falta = espera - (time.time() - _ultimo[0])
             if falta > 0:
                 time.sleep(falta)
+        STATS["pedidos"] += 1
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 _ultimo[0] = time.time()
                 return json.load(r)
         except urllib.error.HTTPError as e:
             _ultimo[0] = time.time()
             if e.code in (503, 429, 502, 500):
-                time.sleep(5 * (t + 1))
+                STATS["ocupado"] += 1
+                time.sleep(ESPERAS_OCUPADO[t])
                 continue
             if e.code == 404:
                 return None
             raise
         except Exception:
             _ultimo[0] = time.time()
-            time.sleep(3 * (t + 1))
+            STATS["erro_rede"] += 1
+            time.sleep(ESPERAS_OCUPADO[t] + 1)
     FALHAS["n"] += 1
     raise ErroConsulta(url)
 
@@ -385,11 +394,12 @@ def main():
             except ErroConsulta:
                 erro = "consulta falhou"
         albuns.append({"disco_id": d["id"], "artista": nome, "disco": nfc(d["disco"]), "ano": d["ano"], "mb": alb, "erro": erro})
-        if k % (500 if a.todos else 25) == 0 or k == len(discos):
+        if k % (200 if a.todos else 25) == 0 or k == len(discos):
             ok = sum(1 for x in albuns if x["mb"])
             seg = time.time() - inicio
             print(f"{k}/{len(discos)} discos · {ok} álbuns casados · {sum(1 for v in artistas.values() if v)}/{len(artistas)} artistas · "
-                  f"{seg / 3600:.1f} h · faltam ~{(len(discos) - k) * seg / k / 3600:.1f} h", flush=True)
+                  f"{seg / 3600:.1f} h · faltam ~{(len(discos) - k) * seg / k / 3600:.1f} h · "
+                  f"pedidos {STATS['pedidos']} (ocupado {STATS['ocupado']}, rede {STATS['erro_rede']})", flush=True)
 
     salvar_cache(True)
     gravar(a, albuns, artistas)  # se o Wikidata falhar, o MusicBrainz já está salvo
