@@ -379,12 +379,14 @@
       '<div class="eixo"><span>' + esc(rotulo(chaves[0])) + "</span><span>" + esc(rotulo(meio)) + "</span><span>" + esc(rotulo(chaves[chaves.length - 1])) + "</span></div></div></div>";
   }
 
-  function kpis(s) {
+  function kpis(s, comShuffle) {
     return '<div class="kpis">' +
       kpi(n(s.discos), "Discos", n(s.tipos["ÁLBUM"] || 0) + " álbuns, " + n(s.discos - (s.tipos["ÁLBUM"] || 0)) + " EPs, singles e outros", "#/discos") +
       kpi(n(s.musicas), "Músicas", "média de " + (s.musicas / s.discos).toFixed(1).replace(".", ",") + " por disco", "#/numeros?m=musicas") +
       kpi(n(s.artistas), "Artistas", n(s.va) + " coletâneas (VA)", "#/artistas") +
-      kpi(s.min + "–" + s.max, "Anos de lançamento", n(s.semAno) + " discos sem ano", "#/numeros") + "</div>";
+      (comShuffle ? '<button type="button" class="kpi kpi-shuffle" id="shuffle-geral"><span class="v"><svg class="ic-aleatorio" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2.2 0 3.6 1 4.8 2.8l2.4 4.4C14.9 16 16.3 17 18.5 17H21"/><path d="M3 17h3.5c2.2 0 3.6-1 4.8-2.8l.2-.4"/><path d="M15.2 9.2l.3-.4C16.7 7.6 17.6 7 18.5 7H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</span>' +
+        '<span class="r">Todo o acervo</span><span class="s" id="shuffle-geral-msg">músicas em ordem aleatória</span></button>'
+        : kpi(s.min + "–" + s.max, "Anos de lançamento", n(s.semAno) + " discos sem ano", "#/numeros")) + "</div>";
     function kpi(v, r, sub, link) { return '<a class="kpi" href="' + link + '"><span class="v">' + v + '</span><span class="r">' + r + '</span><span class="s">' + sub + "</span></a>"; }
   }
 
@@ -422,7 +424,7 @@
       '<p class="sub">Busque por artista, disco, ano ou década. Capas e faixas vêm direto da pasta MUSICBR no Google Drive.</p>' +
       '<form class="busca-grande" data-busca role="search" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
       '<input type="search" name="q" placeholder="Artista, disco ou ano (1977, anos 70)" aria-label="Buscar no acervo"><button class="btn" type="submit">Buscar</button></form>' +
-      "</div>" + kpis(s) + "</section>" +
+      "</div>" + kpis(s, true) + "</section>" +
       '<section class="painel-box"><div class="secao-topo"><div><span class="rotulo">Novidades</span><h2>Adicionados recentemente</h2></div>' +
       '<a class="mais" href="#/discos">Ver todos os discos</a></div>' + avisoDrive() +
       '<div class="grade-capas">' + ultimos.map(function (d, i) { return card(d, false, i); }).join("") + "</div></section>" +
@@ -662,6 +664,67 @@
     $("#a-ordem").onchange = function () { ir({ ordem: this.value === "recentes" ? "" : this.value }); };
     hidratarCapas();
   }
+
+  /* shuffle de todo o acervo: sorteia um disco (fora coletâneas), abre a pasta no Drive e sorteia uma música.
+     Começa a tocar na primeira e mantém sempre 10 músicas à frente da que está tocando. */
+  var acervo = null; // { fila, buscando }
+  function sortearFaixa(tentativas) {
+    tentativas = tentativas || 0;
+    var d = DB.discos[Math.floor(Math.random() * DB.discos.length)];
+    if (!d || d.artista === "VA" || d.musicas < 1) return tentativas < 30 ? sortearFaixa(tentativas + 1) : Promise.resolve(null);
+    return DriveBR.disco(d).then(function (info) {
+      if (!info || !info.faixas || !info.faixas.length) throw new Error("sem faixas");
+      nomesDoDisco(info.faixas, d.artista);
+      var f = info.faixas[Math.floor(Math.random() * info.faixas.length)];
+      return { id: f.id, exibir: nomeExibido(f, d.artista), artista: d.artista, d: d };
+    }).catch(function (e) {
+      if (e && e.semLogin) throw e;
+      return tentativas < 30 ? sortearFaixa(tentativas + 1) : null; // pasta não achada: sorteia outro disco
+    });
+  }
+  function encherAcervo(pos) {
+    var a = acervo;
+    if (!a || a.buscando) return;
+    var falta = (pos + 1 + JANELA_ACERVO) - a.fila.length;
+    if (falta <= 0) return;
+    a.buscando = true;
+    var vistos = {};
+    a.fila.forEach(function (f) { vistos[f.id] = 1; });
+    var pedidos = [];
+    for (var k = 0; k < Math.min(falta, 4); k++) pedidos.push(sortearFaixa()); // 4 pastas por vez
+    Promise.all(pedidos).then(function (novos) {
+      if (a !== acervo) return;
+      novos.forEach(function (f) { if (f && !vistos[f.id]) { vistos[f.id] = 1; a.fila.push(f); } });
+      Player.atualizarFila();
+    }).catch(function () { /* sem login: para de buscar */ }).then(function () {
+      a.buscando = false;
+      if (a === acervo && Player.posicao() >= 0) encherAcervo(Player.posicao());
+    });
+  }
+  var JANELA_ACERVO = 10;
+  function shuffleGeral(btn) {
+    var msg = $("#shuffle-geral-msg");
+    if (btn.disabled) return;
+    btn.disabled = true;
+    var original = msg ? msg.textContent : "";
+    if (msg) msg.textContent = "Sorteando…";
+    (DriveBR.conectado() || DriveBR.auto() ? Promise.resolve() : DriveBR.conectar()).then(function () {
+      return sortearFaixa();
+    }).then(function (primeira) {
+      if (!primeira) throw new Error("Não achei músicas no Drive.");
+      acervo = { fila: [primeira], buscando: false };
+      var a = acervo;
+      Player.tocarLista({ id: "acervo", titulo: "Todo o acervo", rotulo: "Tocando do acervo · aleatório",
+        aoAvancar: function (pos) { if (a === acervo) encherAcervo(pos); } }, acervo.fila, 0);
+      if (msg) msg.textContent = original;
+    }).catch(function (e) {
+      if (msg && msg.isConnected) msg.textContent = e.message;
+    }).then(function () { btn.disabled = false; });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("#shuffle-geral");
+    if (b) shuffleGeral(b);
+  });
 
   function embaralhar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var ouvindoTudo = false;
@@ -929,6 +992,7 @@
       if (k < 0 || k >= fila.length) return;
       i = k;
       if (lista && lista.rotulo) pintarJanela();
+      if (lista && lista.aoAvancar) lista.aoAvancar(i);
       var f = fila[i], meu = ++pedido, d = discoDe(f), art = artistaDe(f), nome = nomeExibido(f, d.artista);
       mostrarCapa(d);
       $("#full-artista").textContent = art;
@@ -1058,7 +1122,9 @@
       navigator.mediaSession.setActionHandler("previoustrack", anterior);
       navigator.mediaSession.setActionHandler("nexttrack", proxima);
     }
-    return { tocar: tocar, tocarLista: tocarLista, marcar: marcar };
+    // a fila cresceu (shuffle do acervo): redesenha a janela e reativa "próxima"
+    function atualizarFila() { if (lista && lista.rotulo) pintarJanela(); botoesNavegacao(); }
+    return { tocar: tocar, tocarLista: tocarLista, marcar: marcar, atualizarFila: atualizarFila, posicao: function () { return i; } };
   })();
 
   /* ---------- rotas ---------- */
