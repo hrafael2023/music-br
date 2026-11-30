@@ -1060,6 +1060,7 @@
     else if (seg[0] === "numeros") paginaNumeros(params);
     else if (seg[0] === "playlists") paginaPlaylists();
     else if (seg[0] === "playlist") paginaPlaylist(decodeURIComponent(seg[1] || ""));
+    else if (seg[0] === "drive") { history.replaceState(null, "", "#/"); pilha[pilha.length - 1] = "#/"; paginaInicio(); abrirDrive(); }
     else if (seg[0] === "capas") {
       // vale uma vez: mostra o botão, abre a janela e troca o endereço por "#/" (senão cada atualização reabria tudo)
       history.replaceState(null, "", "#/");
@@ -1094,12 +1095,67 @@
     var on = DriveBR.conectado();
     botao.classList.toggle("on", on);
     $("#drive-txt").textContent = on ? "Drive conectado" : "Conectar Drive";
-    botao.title = on ? "Clique para desconectar" : "Entrar com a conta Google para ver capas e ouvir os discos";
+    botao.title = on ? (DriveBR.auto() ? "Conectado (renova sozinho). Clique para ver as opções" : "Conectado. Clique para ver as opções") : "Entrar com a conta Google para ver capas e ouvir os discos";
   }
   function conectar() {
     DriveBR.conectar().then(function () { rota(); }).catch(function (e) { alert(e.message); });
   }
-  botao.onclick = function () { if (DriveBR.conectado()) { if (confirm("Desconectar do Google Drive?")) DriveBR.desconectar(); } else conectar(); };
+  // desconectado e sem conexão automática: entra direto; senão abre a janela do Drive
+  botao.onclick = function () { if (!DriveBR.conectado() && !DriveBR.auto()) conectar(); else abrirDrive(); };
+  // ao passar de desconectado para conectado (ex.: conexão automática ao abrir o site), redesenha a página
+  var driveOn = DriveBR.conectado();
+  DriveBR.aoMudar(function (on) { if (on && !driveOn) setTimeout(rota, 0); driveOn = on; });
+
+  /* janela do Drive: status, conexão automática (Apps Script) e desconectar */
+  function msgDrive(t, tipo) { $("#dv-msg").textContent = t; $("#dv-msg").className = "dlg-msg " + (tipo || ""); }
+  function statusDrive() {
+    var on = DriveBR.conectado(), min = Math.round(DriveBR.expiraEm() / 60000);
+    $("#dv-status").textContent = !on ? (DriveBR.auto() ? "Desconectado · conexão automática ligada (tentando reconectar)" : "Desconectado")
+      : DriveBR.auto() ? "Conectado · conexão automática ligada: renova sozinho"
+      : "Conectado · o login vence em " + Math.max(0, min) + " min";
+    $("#dv-sair").hidden = !on && !DriveBR.auto();
+  }
+  function abrirDrive() {
+    var c = DriveBR.configAuto() || {};
+    $("#dv-url").value = c.url || "";
+    $("#dv-chave").value = c.chave || "";
+    $("#dv-chave").type = "password"; $("#dv-ver").textContent = "Mostrar";
+    msgDrive("");
+    statusDrive();
+    if (!$("#dlg-drive").open) $("#dlg-drive").showModal();
+  }
+  $("#dv-fechar").onclick = function () { $("#dlg-drive").close(); };
+  $("#dv-ver").onclick = function () {
+    var i = $("#dv-chave"), ver = i.type === "password";
+    i.type = ver ? "text" : "password"; this.textContent = ver ? "Esconder" : "Mostrar";
+  };
+  $("#dv-gerar").onclick = function () {
+    var b = new Uint8Array(24); crypto.getRandomValues(b);
+    var k = btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    $("#dv-chave").value = k; $("#dv-chave").type = "text"; $("#dv-ver").textContent = "Esconder";
+    msgDrive("Chave nova gerada. Copie e grave no script (Propriedades do script → CHAVE) antes de testar.", "ok");
+  };
+  $("#dv-sair").onclick = function () {
+    DriveBR.desconectar();
+    $("#dlg-drive").close();
+    rota();
+  };
+  $("#dlg-drive form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var url = $("#dv-url").value.trim(), chave = $("#dv-chave").value.trim(), b = $("#dv-salvar");
+    if (!url && !chave) { DriveBR.configurarAuto(""); statusDrive(); return msgDrive("Conexão automática desligada neste aparelho.", "ok"); }
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return msgDrive("O endereço deve ser o do App da Web: https://script.google.com/macros/s/…/exec", "erro");
+    if (chave.length < 24) return msgDrive("A chave precisa ter pelo menos 24 caracteres. Use o botão Gerar.", "erro");
+    ocupado(b, "Testando…"); msgDrive("");
+    DriveBR.configurarAuto(url, chave).then(function () {
+      statusDrive();
+      msgDrive("Funcionando: o Drive vai se manter conectado neste aparelho.", "ok");
+    }).catch(function (err) {
+      DriveBR.configurarAuto(""); // não deixa uma configuração quebrada ligada
+      statusDrive();
+      msgDrive(err.message, "erro");
+    }).then(function () { livre(b); });
+  });
   document.addEventListener("click", function (e) { if (e.target.closest("[data-conectar]")) conectar(); });
   DriveBR.aoMudar(atualizarBotao);
   atualizarBotao();

@@ -29,6 +29,10 @@
   // o login do Google vence em 1 hora: avisa o site na hora em que vence (o botão volta a "Conectar Drive")
   var tFim = null;
   function vencer() {
+    if (auto()) {
+      if (token && expira - Date.now() > ANTES_AUTO) return agendarFim();
+      return renovarAuto().catch(function () { if (!conectado()) { token = null; expira = 0; avisar(); } });
+    }
     if (!token || conectado()) return agendarFim();
     token = null; expira = 0;
     ls(function () { localStorage.removeItem(CHAVE_TOKEN); });
@@ -36,12 +40,53 @@
   }
   function agendarFim() {
     clearTimeout(tFim);
-    if (token) tFim = setTimeout(vencer, Math.max(0, expira - 30e3 - Date.now()) + 500);
+    if (!token) return;
+    var folga = auto() ? ANTES_AUTO : 30e3; // conexão automática renova 5 min antes de vencer
+    var ms = expira - folga - Date.now();
+    if (auto() && ms < 0) ms = Math.max(0, expira - Date.now()) + 3000; // o script devolveu um acesso quase vencido: pede de novo logo depois
+    tFim = setTimeout(vencer, Math.max(0, ms) + 500);
+  }
+
+  /* ---------- conexão automática (Apps Script na conta Google do dono) ----------
+   * O script (apps-script/Codigo.gs) devolve um acesso de leitura ao Drive válido por até 1 hora,
+   * só para quem manda a chave secreta. Endereço e chave ficam só neste aparelho. */
+  var CHAVE_AUTO = "mbr-drive-auto", ANTES_AUTO = 5 * 60e3, renovando = null;
+  function auto() {
+    var a = ls(function () { return JSON.parse(localStorage.getItem(CHAVE_AUTO)); });
+    return a && a.url && a.chave ? a : null;
+  }
+  function renovarAuto() {
+    var a = auto();
+    if (!a) return Promise.reject(Object.assign(new Error("Conecte o Drive."), { semLogin: true }));
+    if (renovando) return renovando;
+    renovando = fetch(a.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ chave: a.chave }) })
+      .then(function (r) {
+        if (!r.ok) throw new Error("O script do Drive respondeu " + r.status + ".");
+        return r.json();
+      }, function () { throw new Error("Não consegui falar com o script do Drive (sem internet ou endereço errado)."); })
+      .then(function (j) {
+        if (j.erro === "chave") throw Object.assign(new Error("O script recusou a chave. Confira se é a mesma das Propriedades do script."), { chave: true });
+        if (!j.token) throw new Error("O script não devolveu o acesso. Rode a função autorizar() no editor do Apps Script.");
+        token = j.token;
+        expira = Date.now() + Math.max(30, Number(j.expira_em) || 1800) * 1000;
+        ls(function () { localStorage.setItem(CHAVE_TOKEN, JSON.stringify({ token: token, exp: expira, auto: 1 })); });
+        avisar();
+        return true;
+      });
+    renovando.then(limpa, limpa);
+    function limpa() { renovando = null; }
+    return renovando;
+  }
+  function configurarAuto(url, chave) {
+    if (!url) { ls(function () { localStorage.removeItem(CHAVE_AUTO); }); agendarFim(); return Promise.resolve(false); }
+    ls(function () { localStorage.setItem(CHAVE_AUTO, JSON.stringify({ url: url, chave: chave })); });
+    return renovarAuto();
   }
   // no celular o relógio do site para com a tela apagada: confere de novo ao voltar
   document.addEventListener("visibilitychange", function () { if (!document.hidden) vencer(); });
   window.addEventListener("focus", vencer);
   agendarFim(); // token guardado de uma visita anterior
+  if (auto() && !conectado()) setTimeout(function () { renovarAuto().catch(function () {}); }, 0);
   function configurado() { return !!CFG.googleClientId; }
   function conectado() { return !!token && expira > Date.now() + 30e3; }
 
@@ -66,6 +111,7 @@
 
   // Precisa ser chamado num clique (o Google abre um popup).
   function conectar() {
+    if (auto()) return renovarAuto();
     if (!configurado()) return Promise.reject(new Error("O login do Google ainda não foi configurado (assets/config.js)."));
     if (pedindo) return pedindo;
     pedindo = carregarGIS().then(function () {
@@ -89,7 +135,10 @@
   }
 
   function desconectar() {
-    if (token && window.google && google.accounts) ls(function () { google.accounts.oauth2.revoke(token, function () {}); });
+    var t = ls(function () { return JSON.parse(localStorage.getItem(CHAVE_TOKEN)); }) || {};
+    // acesso vindo do script não é revogado (derrubaria a autorização do próprio script)
+    if (token && !t.auto && !auto() && window.google && google.accounts) ls(function () { google.accounts.oauth2.revoke(token, function () {}); });
+    ls(function () { localStorage.removeItem(CHAVE_AUTO); }); // desligar = parar de reconectar sozinho neste aparelho
     token = null; expira = 0;
     ls(function () { localStorage.removeItem(CHAVE_TOKEN); });
     avisar();
@@ -99,11 +148,15 @@
   if (configurado()) carregarGIS().then(iniciarCliente, function () {});
 
   // modo: falso = JSON, true = Blob, "buffer" = ArrayBuffer; extras = cabeçalhos a mais (ex.: Range)
-  function chamar(url, modo, extras) {
-    if (!conectado()) return Promise.reject(Object.assign(new Error("Conecte o Drive."), { semLogin: true }));
+  function chamar(url, modo, extras, repetida) {
+    if (!conectado()) {
+      if (auto()) return renovarAuto().then(function () { return chamar(url, modo, extras, true); });
+      return Promise.reject(Object.assign(new Error("Conecte o Drive."), { semLogin: true }));
+    }
     var cab = { Authorization: "Bearer " + token };
     for (var k in extras || {}) cab[k] = extras[k];
     return fetch(url, { headers: cab }).then(function (r) {
+      if (r.status === 401 && auto() && !repetida) { token = null; return renovarAuto().then(function () { return chamar(url, modo, extras, true); }); }
       if (r.status === 401) { token = null; ls(function () { localStorage.removeItem(CHAVE_TOKEN); }); avisar(); throw Object.assign(new Error("O login expirou. Conecte de novo."), { semLogin: true }); }
       if (r.status === 403 || r.status === 404) throw Object.assign(new Error("Sem acesso a esse arquivo no Drive."), { semAcesso: true });
       if (!r.ok) throw new Error("O Drive respondeu " + r.status + ".");
@@ -412,6 +465,10 @@
     conectado: conectado,
     conectar: conectar,
     desconectar: desconectar,
+    auto: function () { return !!auto(); },
+    configAuto: function () { var a = auto(); return a ? { url: a.url, chave: a.chave } : null; },
+    configurarAuto: configurarAuto,
+    expiraEm: function () { return token ? expira - Date.now() : 0; },
     aoMudar: function (f) { ouvintes.push(f); },
     disco: disco,
     capa: capa,

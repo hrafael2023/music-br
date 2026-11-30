@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=3.46">
+  <link rel="stylesheet" href="assets/style.css?v=3.47">
 </head>
 <body>
   <header class="topo">
@@ -64,7 +64,7 @@
   <footer>
     <div class="in">
       <span><b>Music BR</b> · dados da <a id="link-planilha" target="_blank" rel="noopener">planilha MUSICBR</a> · capas e músicas do Google Drive</span>
-      <span><span id="atualizado"></span> · <b class="versao">v3.46</b></span>
+      <span><span id="atualizado"></span> · <b class="versao">v3.47</b></span>
     </div>
   </footer>
 
@@ -148,6 +148,29 @@
     </form>
   </dialog>
 
+  <dialog class="dlg" id="dlg-drive" aria-labelledby="dv-titulo">
+    <form method="dialog" autocomplete="off">
+      <h3 id="dv-titulo">Google Drive</h3>
+      <p class="dlg-sub" id="dv-status"></p>
+      <div class="dv-auto">
+        <span class="rotulo">Conexão automática</span>
+        <p class="dv-explica">Mantém o Drive conectado sem pedir login a cada hora, usando um script na sua conta Google.
+          <a href="https://github.com/hrafael2023/music-br/blob/main/apps-script/LEIA-ME.md" target="_blank" rel="noopener">Como configurar</a></p>
+        <label>Endereço do script
+          <input id="dv-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label>
+        <label>Chave secreta <small>(a mesma gravada no script; fica só neste aparelho)</small>
+          <span class="dv-chave"><input id="dv-chave" type="password" spellcheck="false" placeholder="mínimo 24 caracteres">
+          <button type="button" class="btn sec" id="dv-ver">Mostrar</button><button type="button" class="btn sec" id="dv-gerar">Gerar</button></span></label>
+      </div>
+      <p class="dlg-msg" id="dv-msg" role="status"></p>
+      <div class="dlg-botoes">
+        <button type="button" class="btn perigo" id="dv-sair">Desconectar</button>
+        <button type="button" class="btn sec" id="dv-fechar">Fechar</button>
+        <button type="submit" class="btn" id="dv-salvar">Salvar e testar</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog class="dlg" id="dlg-pl" aria-labelledby="pe-titulo">
     <form method="dialog">
       <h3 id="pe-titulo">Editar playlist</h3>
@@ -171,8 +194,8 @@
   </dialog>
 
   <div class="dica-flutuante" id="dica" role="tooltip"></div>
-  <script src="assets/config.js?v=3.46"></script>
-  <script src="assets/drive.js?v=3.46"></script>
-  <script src="assets/app.js?v=3.46"></script>
+  <script src="assets/config.js?v=3.47"></script>
+  <script src="assets/drive.js?v=3.47"></script>
+  <script src="assets/app.js?v=3.47"></script>
 </body>
 </html>
