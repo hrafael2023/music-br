@@ -415,7 +415,7 @@
   /* ---------- páginas ---------- */
   function paginaInicio() {
     var s = stats();
-    var ultimos = DB.discos.slice(-10).reverse();
+    var ultimos = DB.discos.slice(-12).reverse();
     var top = s.topDiscos.slice(0, 10).map(function (a) { return { nome: a.nome, discos: a.discos, link: urlArtista(a.nome) }; });
     app.innerHTML =
       '<section class="painel-box"><div class="abertura"><span class="rotulo">Acervo de música brasileira</span>' +
