@@ -612,3 +612,16 @@ footer .in { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; }
 main { flex: 1 0 auto; width: 100%; box-sizing: border-box; min-height: 0; }
 .topo, footer { flex: none; }
+
+/* busca: artistas encontrados, acima dos discos */
+.busca-artistas .artistas-cab { position: static; }
+.busca-artistas .artistas a.extra { display: none; }
+.busca-artistas.aberta .artistas a.extra { display: flex; }
+.busca-artistas .ver-mais { padding: 4px 32px 24px; }
+@media (min-width: 721px) {
+  .busca-artistas .artistas { columns: var(--cols, 3); }
+  .busca-artistas .artistas-cab { grid-template-columns: repeat(var(--cols, 3), 1fr); }
+}
+@media (max-width: 1024px), (pointer: coarse) and (max-width: 1366px) {
+  .busca-artistas .ver-mais { padding: 4px 18px 18px; }
+}
