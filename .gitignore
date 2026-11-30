@@ -1,3 +1,7 @@
 .DS_Store
 __pycache__/
 .claude/
+
+# inventário bruto em andamento (grande); o compactado é data/catalogo/faixas-acervo.json.gz
+data/catalogo/*.jsonl
+.tmp-*

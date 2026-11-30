@@ -12,6 +12,7 @@ Exemplos:
 """
 import argparse
 import glob
+import gzip
 import json
 import os
 import random
@@ -47,18 +48,44 @@ def gravar_playlists(j):
         f.write("\n")
 
 
+def _abrir(p):
+    return gzip.open(p, "rt", encoding="utf-8") if p.endswith(".gz") else open(p, encoding="utf-8")
+
+
+def discos_inventariados():
+    """Discos com as faixas lidas no Drive: faixas-*.json(.gz) (piloto, acervo compactado) e faixas-acervo.jsonl
+    (inventário em andamento, um disco por linha; vale a última linha de cada disco)."""
+    pasta = os.path.join(RAIZ, "data", "catalogo")
+    vistos = {}
+    for p in sorted(glob.glob(os.path.join(pasta, "faixas-*.json")) + glob.glob(os.path.join(pasta, "faixas-*.json.gz"))):
+        with _abrir(p) as f:
+            for x in json.load(f)["discos"]:
+                vistos[x["disco_id"]] = x
+    for p in sorted(glob.glob(os.path.join(pasta, "faixas-*.jsonl"))):
+        with open(p, encoding="utf-8") as f:
+            for linha in f:
+                try:
+                    x = json.loads(linha)
+                except ValueError:
+                    continue
+                if x.get("faixas") or x["disco_id"] not in vistos:
+                    vistos[x["disco_id"]] = x
+    return list(vistos.values())
+
+
 def acervo():
     """Todas as faixas conhecidas, com os dados do disco e do artista."""
     cat = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
     discos = {l[0]: dict(zip(cat["colunas"], l)) for l in cat["discos"]}
     artistas = {}
-    for p in sorted(glob.glob(os.path.join(RAIZ, "data", "catalogo", "mb-*.json"))):
-        for nome, v in json.load(open(p, encoding="utf-8")).get("artistas", {}).items():
+    for p in sorted(glob.glob(os.path.join(RAIZ, "data", "catalogo", "mb-*.json")) + glob.glob(os.path.join(RAIZ, "data", "catalogo", "mb-*.json.gz"))):
+        with _abrir(p) as f:
+            arts = json.load(f).get("artistas", {})
+        for nome, v in arts.items():
             if v and not v.get("erro"):
                 artistas[norm(nome)] = v
     faixas, vistos = [], set()
-    for p in sorted(glob.glob(os.path.join(RAIZ, "data", "catalogo", "faixas-*.json"))):
-        for x in json.load(open(p, encoding="utf-8"))["discos"]:
+    for x in discos_inventariados():
             d = discos.get(x["disco_id"])
             if not d:
                 continue  # disco saiu da planilha

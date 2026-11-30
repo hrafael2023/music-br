@@ -14,6 +14,7 @@ import difflib
 import json
 import os
 import random
+import sqlite3
 import re
 import time
 import unicodedata
@@ -25,27 +26,30 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MB = "https://musicbrainz.org/ws/2/"
 UA = "MusicBR-catalogo/0.1 (enriquecimento de acervo pessoal)"
 _ultimo = [0.0]
-CACHE_ARQ = os.path.expanduser("~/.cache/music-br/consultas.json")
-_cache = {"d": None, "novos": 0}
+CACHE_DIR = os.path.expanduser("~/.cache/music-br")
+CACHE_DB = os.path.join(CACHE_DIR, "consultas.sqlite")
+_db = {"c": None}
 
 
-def _cache_d():
-    if _cache["d"] is None:
-        try:
-            _cache["d"] = json.load(open(CACHE_ARQ, encoding="utf-8"))
-        except Exception:
-            _cache["d"] = {}
-    return _cache["d"]
+def _cache_db():
+    """Respostas já consultadas (MusicBrainz/Wikidata), para rodar de novo sem repetir consultas."""
+    if _db["c"] is None:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        c = sqlite3.connect(CACHE_DB)
+        c.execute("CREATE TABLE IF NOT EXISTS r (url TEXT PRIMARY KEY, json TEXT)")
+        antigo = os.path.join(CACHE_DIR, "consultas.json")
+        if os.path.exists(antigo) and not c.execute("SELECT 1 FROM r LIMIT 1").fetchone():
+            d = json.load(open(antigo, encoding="utf-8"))
+            c.executemany("INSERT OR REPLACE INTO r VALUES (?, ?)", ((u, json.dumps(v)) for u, v in d.items()))
+            c.commit()
+            print("cache antigo importado:", len(d), "consultas", flush=True)
+        _db["c"] = c
+    return _db["c"]
 
 
-def salvar_cache(forcar=False):
-    if _cache["d"] is None or (not forcar and _cache["novos"] < 50):
-        return
-    os.makedirs(os.path.dirname(CACHE_ARQ), exist_ok=True)
-    tmp = CACHE_ARQ + ".tmp"
-    json.dump(_cache["d"], open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
-    os.replace(tmp, CACHE_ARQ)
-    _cache["novos"] = 0
+def salvar_cache(forcar=False):  # cada resposta já é gravada na hora; mantido por compatibilidade
+    if _db["c"] is not None:
+        _db["c"].commit()
 
 
 def nfc(s):
@@ -82,13 +86,13 @@ class ErroConsulta(Exception):
 
 def get(url, espera=1.25):
     """GET JSON respeitando ~1 req/s no MusicBrainz. Erro de rede/limite vira ErroConsulta (não "não achado")."""
-    c = _cache_d()
-    if url in c:
-        return c[url]
+    c = _cache_db()
+    linha = c.execute("SELECT json FROM r WHERE url = ?", (url,)).fetchone()
+    if linha:
+        return json.loads(linha[0])
     r = _get(url, espera)
-    c[url] = r
-    _cache["novos"] += 1
-    salvar_cache()
+    c.execute("INSERT OR REPLACE INTO r VALUES (?, ?)", (url, json.dumps(r)))
+    c.commit()
     return r
 
 
@@ -181,9 +185,10 @@ def album_na_discografia(d, mbid):
     return None
 
 
-def _procura_artista(nome):
+def _procura_artista(nome, so_brasil=False):
     j = get(MB + "artist/?" + urllib.parse.urlencode({"query": f"artist:{q(nome)}", "fmt": "json", "limit": 5}))
-    candidatos = [a for a in (j or {}).get("artists", []) if a.get("score", 0) >= 80 and a.get("country") in (None, "BR") and
+    paises = ("BR",) if so_brasil else (None, "BR")
+    candidatos = [a for a in (j or {}).get("artists", []) if a.get("score", 0) >= 80 and a.get("country") in paises and
                   (norm(a.get("name")) == norm(nome) or any(norm(x.get("name")) == norm(nome) for x in a.get("aliases", [])))]
     candidatos.sort(key=lambda a: (a.get("country") != "BR", (a.get("area") or {}).get("name") != "Brazil", -a.get("score", 0)))
     return candidatos[0]["id"] if candidatos else None
@@ -195,7 +200,7 @@ def busca_artista(nome, mbid=None):
         mbid = _procura_artista(nome)
         if not mbid:  # dupla ou parceria: tenta o primeiro nome
             for p in partes(nome)[:1]:
-                mbid = _procura_artista(p)
+                mbid = _procura_artista(p, so_brasil=len(p.split()) == 1)
                 parcial = p if mbid else None
         if not mbid:
             return None
@@ -285,6 +290,9 @@ def wd_busca(nome):
         desc = r.get("description") or ""
         brasileiro = BRASIL in _valores(e, "P27") + _valores(e, "P495") + _valores(e, "P17") or "brasileir" in desc.lower()
         musical = bool(BANDAS & set(_valores(e, "P31"))) or bool(OFICIOS & set(_valores(e, "P106"))) or bool(MUSICAL.search(desc))
+        if len(nfc(nome).split()) == 1:  # nome de uma palavra: muita gente com o mesmo nome
+            brasileiro = BRASIL in _valores(e, "P27") + _valores(e, "P495")
+            musical = bool(BANDAS & set(_valores(e, "P31"))) or bool(OFICIOS & set(_valores(e, "P106")))
         if brasileiro and musical:
             return r["id"]
     return None
@@ -345,14 +353,18 @@ def main():
     ap.add_argument("--semente", type=int, default=2026)
     ap.add_argument("--saida", default=os.path.join(RAIZ, "data", "catalogo", "mb-piloto.json"))
     ap.add_argument("--so-wikidata", action="store_true", help="refaz só a etapa do Wikidata usando o arquivo de saída")
+    ap.add_argument("--todos", action="store_true", help="acervo inteiro (saída data/catalogo/mb-acervo.json)")
     a = ap.parse_args()
+    if a.todos and a.saida.endswith("mb-piloto.json"):
+        a.saida = os.path.join(RAIZ, "data", "catalogo", "mb-acervo.json")
     if a.so_wikidata:
         salvo = json.load(open(a.saida, encoding="utf-8"))
         return finalizar(a, salvo["albuns"], salvo["artistas"])
     cat = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
     discos = [dict(zip(cat["colunas"], l)) for l in cat["discos"]]
-    random.Random(a.semente).shuffle(discos)  # mesma amostra do inventário
-    discos = discos[: a.amostra]
+    if not a.todos:
+        random.Random(a.semente).shuffle(discos)  # mesma amostra do inventário
+        discos = discos[: a.amostra]
 
     inicio, albuns, artistas = time.time(), [], {}
     for k, d in enumerate(discos, 1):
@@ -373,9 +385,11 @@ def main():
             except ErroConsulta:
                 erro = "consulta falhou"
         albuns.append({"disco_id": d["id"], "artista": nome, "disco": nfc(d["disco"]), "ano": d["ano"], "mb": alb, "erro": erro})
-        if k % 25 == 0 or k == len(discos):
+        if k % (500 if a.todos else 25) == 0 or k == len(discos):
             ok = sum(1 for x in albuns if x["mb"])
-            print(f"{k}/{len(discos)} discos · {ok} álbuns casados · {sum(1 for v in artistas.values() if v)}/{len(artistas)} artistas · {int(time.time() - inicio)}s", flush=True)
+            seg = time.time() - inicio
+            print(f"{k}/{len(discos)} discos · {ok} álbuns casados · {sum(1 for v in artistas.values() if v)}/{len(artistas)} artistas · "
+                  f"{seg / 3600:.1f} h · faltam ~{(len(discos) - k) * seg / k / 3600:.1f} h", flush=True)
 
     salvar_cache(True)
     gravar(a, albuns, artistas)  # se o Wikidata falhar, o MusicBrainz já está salvo

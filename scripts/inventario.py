@@ -10,6 +10,7 @@ Uso:
 Saída: data/catalogo/faixas-piloto.json  (e um resumo no terminal)
 """
 import argparse
+import threading
 import json
 import os
 import random
@@ -142,7 +143,12 @@ def main():
     ap.add_argument("--saida", default=os.path.join(RAIZ, "data", "catalogo", "faixas-piloto.json"))
     ap.add_argument("--refazer", action="store_true",
                     help="refaz só os discos do arquivo de saída sem pasta, sem faixas ou com faixa sem duração, e mescla")
+    ap.add_argument("--todos", action="store_true",
+                    help="acervo inteiro: grava um disco por linha em data/catalogo/faixas-acervo.jsonl e continua de onde parou")
+    ap.add_argument("--paralelo", type=int, default=3, help="discos ao mesmo tempo (com --todos)")
     a = ap.parse_args()
+    if a.todos:
+        return acervo_inteiro(a)
 
     cat = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
     discos = [dict(zip(cat["colunas"], l)) for l in cat["discos"]]
@@ -166,7 +172,7 @@ def main():
             r = {"disco_id": d["id"], "artista": d["artista"], "disco": d["disco"], "status": "erro: " + str(e)[:200], "faixas": []}
         resultados.append(r)
         if k % 25 == 0 or k == len(discos):
-            ok = sum(1 for x in resultados if x["pasta"]) if resultados else 0
+            ok = sum(1 for x in resultados if x.get("pasta")) if resultados else 0
             print(f"{k}/{len(discos)} discos · {ok} achados · {sum(len(x['faixas']) for x in resultados)} faixas · {int(time.time() - inicio)}s", flush=True)
 
     if anterior:  # mescla: troca os discos refeitos, mantém o resto
@@ -177,6 +183,53 @@ def main():
         json.dump({"gerado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "semente": a.semente, "discos": resultados},
                   f, ensure_ascii=False, indent=0)
     print("salvo em", os.path.relpath(a.saida, RAIZ))
+
+
+def acervo_inteiro(a):
+    """Todos os discos da planilha. Cada disco vira uma linha JSON assim que termina (nada se perde se o processo cair);
+    ao rodar de novo, pula os que já estão no arquivo com a pasta achada e retenta os que deram erro ou não foram achados."""
+    saida = os.path.join(RAIZ, "data", "catalogo", "faixas-acervo.jsonl")
+    cat = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
+    discos = [dict(zip(cat["colunas"], l)) for l in cat["discos"]]
+    feitos = set()
+    if os.path.exists(saida):
+        with open(saida, encoding="utf-8") as f:
+            for linha in f:
+                try:
+                    x = json.loads(linha)
+                except ValueError:
+                    continue  # linha cortada por uma queda: refaz esse disco
+                if x.get("pasta") and x.get("faixas") and not str(x.get("status", "")).startswith("erro"):
+                    feitos.add(x["disco_id"])
+    falta = [d for d in discos if d["id"] not in feitos]
+    print(f"acervo: {len(discos)} discos · já feitos: {len(feitos)} · faltam: {len(falta)}", flush=True)
+    os.makedirs(os.path.dirname(saida), exist_ok=True)
+    drive, loc, inicio = Drive(), None, time.time()
+    loc = Localizador(drive)
+    trava = threading.Lock()
+    cont = {"n": 0, "achados": 0, "faixas": 0}
+
+    def um(d):
+        try:
+            r = processar(drive, loc, d)
+        except Exception as e:
+            r = {"disco_id": d["id"], "artista": d["artista"], "disco": d["disco"], "status": "erro: " + str(e)[:200], "pasta": None, "faixas": []}
+        with trava:
+            with open(saida, "a", encoding="utf-8") as f:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            cont["n"] += 1
+            cont["achados"] += 1 if r.get("pasta") else 0
+            cont["faixas"] += len(r.get("faixas") or [])
+            n = cont["n"]
+            if n % 100 == 0 or n == len(falta):
+                seg = time.time() - inicio
+                resta = (len(falta) - n) * seg / n / 3600
+                print(f"{n}/{len(falta)} discos · {cont['achados']} achados · {cont['faixas']} faixas · "
+                      f"{seg / 3600:.1f} h · faltam ~{resta:.1f} h", flush=True)
+
+    with ThreadPoolExecutor(max(1, a.paralelo)) as ex:
+        list(ex.map(um, falta))
+    print("pronto:", os.path.relpath(saida, RAIZ), flush=True)
 
 
 if __name__ == "__main__":
