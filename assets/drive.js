@@ -49,7 +49,25 @@
     else if (t) ls(function () { localStorage.removeItem(CHAVE_TOKEN); });
   })();
 
-  function avisar() { agendarFim(); ouvintes.forEach(function (f) { try { f(conectado()); } catch (e) {} }); }
+  function avisar() { agendarFim(); tokenParaSW(); ouvintes.forEach(function (f) { try { f(conectado()); } catch (e) {} }); }
+  // o service worker (que toca o áudio enquanto baixa) lê o acesso daqui
+  function tokenParaSW() {
+    if (!window.caches) return Promise.resolve();
+    return caches.open("mbr-sessao").then(function (c) {
+      return token ? c.put("/mbr-token", new Response(token)) : c.delete("/mbr-token");
+    }).catch(function () {});
+  }
+  // endereço para tocar enquanto baixa; null se o service worker não estiver ativo (aí baixa o arquivo inteiro)
+  function urlStream(f) {
+    if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller || !window.caches) return Promise.resolve(null);
+    var pronto = token && expira - Date.now() > 120e3 ? Promise.resolve()
+      : auto() ? renovarAuto()
+      : conectado() ? Promise.resolve()
+      : Promise.reject(Object.assign(new Error("Conecte o Drive."), { semLogin: true }));
+    return pronto.then(tokenParaSW).then(function () {
+      return "drive-audio/" + encodeURIComponent(f.id) + (f.tam ? "?tam=" + f.tam : "");
+    });
+  }
 
   // o login do Google vence em 1 hora: avisa o site na hora em que vence (o botão volta a "Conectar Drive")
   var tFim = null;
@@ -519,6 +537,7 @@
     capa: capa,
     capasGuardadas: capasGuardadas,
     guardarCapaDisco: guardarCapaDisco,
-    audio: audio
+    audio: audio,
+    urlStream: urlStream
   };
 })();

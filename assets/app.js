@@ -676,7 +676,7 @@
       if (!info || !info.faixas || !info.faixas.length) throw new Error("sem faixas");
       nomesDoDisco(info.faixas, d.artista);
       var f = info.faixas[Math.floor(Math.random() * info.faixas.length)];
-      return { id: f.id, exibir: nomeExibido(f, d.artista), artista: d.artista, d: d };
+      return { id: f.id, tam: f.tam, exibir: nomeExibido(f, d.artista), artista: d.artista, d: d };
     }).catch(function (e) {
       if (e && e.semLogin) throw e;
       return tentativas < 30 ? sortearFaixa(tentativas + 1) : null; // pasta não achada: sorteia outro disco
@@ -740,7 +740,7 @@
       return DriveBR.disco(d).then(function (info) {
         if (!info || !info.faixas || !info.faixas.length) return;
         nomesDoDisco(info.faixas, d.artista);
-        info.faixas.forEach(function (f) { itens.push({ id: f.id, exibir: nomeExibido(f, d.artista), artista: d.artista, d: d }); });
+        info.faixas.forEach(function (f) { itens.push({ id: f.id, tam: f.tam, exibir: nomeExibido(f, d.artista), artista: d.artista, d: d }); });
       }, function (e) { if (e && e.semLogin) throw e; falhas++; }).then(function () {
         feitos++;
         pinta("Procurando " + feitos + " de " + discos.length + " discos…");
@@ -1006,14 +1006,18 @@
       if (li) li.classList.add("carregando-faixa");
       $("#pl-sub").textContent = "carregando… · " + art;
       full.classList.add("baixando");
-      DriveBR.audio(f.id).then(function (url) {
+      audio.pause(); // a música anterior para na hora
+      zerarTempo();
+      // toca enquanto baixa (service worker); sem ele, baixa o arquivo inteiro antes
+      DriveBR.urlStream(f).then(function (u) { streaming = !!u; return u || DriveBR.audio(f.id); }).then(function (url) {
         if (li) li.classList.remove("carregando-faixa");
         if (meu !== pedido) return;
         full.classList.remove("baixando");
         $("#pl-sub").textContent = art + (d.disco ? " — " + d.disco : "");
+        tentouInteiro = false;
         audio.src = url;
         audio.play().catch(function () {});
-        if (fila[i + 1]) DriveBR.audio(fila[i + 1].id).catch(function () {}); // já baixa a próxima
+        if (!streaming && fila[i + 1]) DriveBR.audio(fila[i + 1].id).catch(function () {}); // já baixa a próxima
         if ("mediaSession" in navigator) {
           navigator.mediaSession.metadata = new MediaMetadata({ title: nome, artist: art, album: lista ? lista.titulo : d.disco });
         }
@@ -1102,6 +1106,24 @@
     audio.addEventListener("play", function () { box.classList.add("tocando"); full.classList.add("tocando"); });
     audio.addEventListener("pause", function () { box.classList.remove("tocando"); full.classList.remove("tocando"); });
     audio.addEventListener("ended", function () { if (i + 1 < fila.length) ir(i + 1); });
+    // streaming falhou (ex.: acesso vencido no meio): tenta uma vez baixando o arquivo inteiro
+    var streaming = false, tentouInteiro = false;
+    audio.addEventListener("error", function () {
+      if (!streaming || tentouInteiro || !fila[i]) return;
+      tentouInteiro = true;
+      var meu = pedido, f = fila[i];
+      $("#pl-sub").textContent = "carregando… · " + artistaDe(f);
+      DriveBR.audio(f.id).then(function (url) {
+        if (meu !== pedido) return;
+        streaming = false;
+        $("#pl-sub").textContent = artistaDe(f) + (discoDe(f).disco ? " — " + discoDe(f).disco : "");
+        audio.src = url; audio.play().catch(function () {});
+      }).catch(function (e) { if (meu === pedido) $("#pl-sub").textContent = e.message; });
+    });
+    function zerarTempo() {
+      ["#pl-t", "#pl-d", "#full-t", "#full-d"].forEach(function (s) { $(s).textContent = "0:00"; });
+      [$("#pl-pos"), $("#full-pos")].forEach(function (el) { el.value = 0; el.style.setProperty("--pos", "0%"); });
+    }
     audio.addEventListener("timeupdate", function () {
       var t = fmtT(audio.currentTime), d = fmtT(audio.duration);
       $("#pl-t").textContent = t; $("#pl-d").textContent = d;
