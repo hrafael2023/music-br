@@ -1094,7 +1094,7 @@
     botao.hidden = false;
     var on = DriveBR.conectado();
     botao.classList.toggle("on", on);
-    $("#drive-txt").textContent = on ? "Drive conectado" : "Conectar Drive";
+    $("#drive-txt").textContent = on ? (DriveBR.auto() ? "Conectado · renova sozinho" : "Conectado") : "Conectar Drive";
     botao.title = on ? (DriveBR.auto() ? "Conectado (renova sozinho). Clique para ver as opções" : "Conectado. Clique para ver as opções") : "Entrar com a conta Google para ver capas e ouvir os discos";
   }
   function conectar() {
@@ -1229,7 +1229,7 @@
     if (!token) { $("#at-token-box").hidden = false; $("#at-token").focus(); return msgAt("Cole o token do GitHub para continuar.", "erro"); }
     atualizando = true;
     ocupado($("#at-ir"), "Atualizando…");
-    $("#atualizar").classList.add("girando");
+    $("#atualizar").classList.add("girando"); $("#menu-btn").classList.add("girando");
     msgAt("");
     try {
       passo(0);
@@ -1298,7 +1298,7 @@
     } finally {
       atualizando = false;
       livre($("#at-ir"));
-      $("#atualizar").classList.remove("girando");
+      $("#atualizar").classList.remove("girando"); $("#menu-btn").classList.remove("girando");
     }
   }
   $("#atualizar").addEventListener("click", abrirAtualizar);
@@ -1407,11 +1407,25 @@
   mostrarBotaoCapas();
 
   /* ---------- tema ---------- */
+  /* ---------- menu lateral (engrenagem) ---------- */
+  var gaveta = $("#gaveta");
+  $("#menu-btn").onclick = function () { pintarTema(); gaveta.showModal(); };
+  $("#gaveta-x").onclick = function () { gaveta.close(); };
+  gaveta.addEventListener("click", function (e) { if (e.target === gaveta) gaveta.close(); }); // clique fora fecha
+  // itens que abrem outra janela: o menu fecha antes
+  $$("#gaveta [data-fecha-gaveta]").forEach(function (b) { b.addEventListener("click", function () { gaveta.close(); }, true); });
+  function pintarTema() {
+    var escuro = document.documentElement.dataset.tema === "escuro";
+    $("#tema").setAttribute("aria-checked", String(escuro));
+    $("#tema-txt").textContent = escuro ? "Ligado" : "Desligado";
+  }
+
   $("#tema").onclick = function () {
     var r = document.documentElement;
     var escuroAgora = r.dataset.tema === "escuro"; // claro é o padrão
     r.dataset.tema = escuroAgora ? "claro" : "escuro";
     ls(function () { localStorage.setItem("mbr-tema", r.dataset.tema); });
+    pintarTema();
   };
 
   $("#link-planilha").href = CFG.planilha || "#";
