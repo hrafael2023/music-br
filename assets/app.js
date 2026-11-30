@@ -640,7 +640,7 @@
     app.innerHTML = '<div class="voltar-linha">' + botaoVoltar("#/artistas?l=" + encodeURIComponent(letra)) + "</div>" +
       '<section class="painel-box"><div class="ficha-info"><span class="rotulo">Artista</span><h1>' + esc(nome) + "</h1>" +
       '<div class="acoes acoes-artista"><button type="button" class="btn" id="ouvir-tudo" title="Todas as músicas do artista, em ordem aleatória">' +
-      '<svg class="ic-aleatorio" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2.2 0 3.6 1 4.8 2.8l2.4 4.4C14.9 16 16.3 17 18.5 17H21"/><path d="M3 17h3.5c2.2 0 3.6-1 4.8-2.8l.2-.4"/><path d="M15.2 9.2l.3-.4C16.7 7.6 17.6 7 18.5 7H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg>Ouvir tudo</button>' +
+      '<svg class="ic-aleatorio" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2.2 0 3.6 1 4.8 2.8l2.4 4.4C14.9 16 16.3 17 18.5 17H21"/><path d="M3 17h3.5c2.2 0 3.6-1 4.8-2.8l.2-.4"/><path d="M15.2 9.2l.3-.4C16.7 7.6 17.6 7 18.5 7H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg>Shuffle</button>' +
       '<span class="acoes-msg" id="ouvir-msg" role="status"></span></div></div>' +
       '<div class="ficha-dados"><div><b>' + n(ds.length) + "</b><span>" + (ds.length === 1 ? "disco" : "discos") + "</span></div><div><b>" + n(mus) + "</b><span>músicas</span></div>" +
       "<div><b>" + (periodo || "—") + "</b><span>período</span></div><div><b>" + n(ds.filter(function (d) { return d.tipo === "ÁLBUM"; }).length) + "</b><span>álbuns</span></div></div></section>" +
