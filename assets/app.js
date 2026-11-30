@@ -137,7 +137,7 @@
     $("#pc-token-box").hidden = !!tokenGH();
     if (criando) {
       $("#pl-pedido").value = criando.pedido;
-      $("#pl-criar-btn").disabled = true;
+      ocupado($("#pl-criar-btn"), "Criando…");
       statusCriar(criando.status, criando.tipo);
     }
     $("#pl-pedido").addEventListener("keydown", function (e) {
@@ -156,7 +156,7 @@
     if (!token) { $("#pc-token-box").hidden = false; $("#pc-token").focus(); return statusCriar("Cole o token do GitHub para criar.", "erro"); }
     var ref = Math.random().toString(36).slice(2, 10);
     criando = { pedido: pedido, status: "", tipo: "" };
-    if ($("#pl-criar-btn")) $("#pl-criar-btn").disabled = true;
+    ocupado($("#pl-criar-btn"), "Criando…");
     try {
       statusCriar("Enviando o pedido…");
       var inicio = new Date(Date.now() - 10000).toISOString();
@@ -206,7 +206,7 @@
       var msg = e.message;
       criando = null;
       statusCriar(msg, "erro");
-      if ($("#pl-criar-btn")) $("#pl-criar-btn").disabled = false;
+      livre($("#pl-criar-btn"));
     }
   }
   function paginaPlaylist(id) {
@@ -1120,11 +1120,26 @@
     $("#dlg-atualizar").showModal();
   }
 
+  // botão "em andamento": desabilitado, com ícone girando e outro texto; livre() devolve o original
+  function ocupado(b, texto) {
+    if (!b || b.dataset.original) return;
+    b.dataset.original = b.innerHTML;
+    b.disabled = true;
+    b.classList.add("ocupado");
+    b.innerHTML = '<span class="giro" aria-hidden="true"></span>' + esc(texto);
+  }
+  function livre(b) {
+    if (!b) return;
+    if (b.dataset.original) { b.innerHTML = b.dataset.original; delete b.dataset.original; }
+    b.disabled = false;
+    b.classList.remove("ocupado");
+  }
+
   async function rodarAtualizacao() {
     var token = tokenGH() || $("#at-token").value.trim();
     if (!token) { $("#at-token-box").hidden = false; $("#at-token").focus(); return msgAt("Cole o token do GitHub para continuar.", "erro"); }
     atualizando = true;
-    $("#at-ir").disabled = true;
+    ocupado($("#at-ir"), "Atualizando…");
     $("#atualizar").classList.add("girando");
     msgAt("");
     try {
@@ -1193,7 +1208,7 @@
       msgAt(e.message, "erro");
     } finally {
       atualizando = false;
-      $("#at-ir").disabled = false;
+      livre($("#at-ir"));
       $("#atualizar").classList.remove("girando");
     }
   }
