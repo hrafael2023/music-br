@@ -254,9 +254,93 @@
      "dur": 178
     }
    ]
+  },
+  {
+   "id": "minas-nas-vozes-delas",
+   "titulo": "Minas nas Vozes Delas",
+   "descricao": "Dez músicas com nomes que lembram Minas Gerais, buscadas nos títulos das faixas.",
+   "pedido": "playlist de 10 musicas, só com mulheres, que fale de Minas gerais",
+   "criada": "2026-11-30",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "145egiDtNzKELQFha8kHoELPsP-4L-XiT",
+     "disco": "515fcbe0",
+     "titulo": "Chico Mineiro",
+     "artista": "Tonico & Tinoco",
+     "dur": 194
+    },
+    {
+     "arq": "16vVYRoiPXx73mxqA4OSVZmKPDVuImN62",
+     "disco": "e560d6bd",
+     "titulo": "Trem das Onze",
+     "artista": "Jair Rodrigues",
+     "dur": 230
+    },
+    {
+     "arq": "1gdrEJ9Zyezaj3_sPqQEOqegc3HP_sK4i",
+     "disco": "ae41d765",
+     "titulo": "Minas de Prata",
+     "artista": "Vitor Ramil",
+     "dur": 149
+    },
+    {
+     "arq": "1u0cPFliM7qqNkLPfnLJvsEBU3jkc_pck",
+     "disco": "bd2ff4af",
+     "titulo": "Baiana Serrana / Serei Teu Ioio / Vem Menina Moça",
+     "artista": "Grupo Fundo De Quintal",
+     "dur": 170
+    },
+    {
+     "arq": "1V5-NkWvJT2JEojyoTUrHUmH-00vXJfns",
+     "disco": "1aa039a4",
+     "titulo": "Eu ainda sei quem sou",
+     "artista": "Eduardo Pereira",
+     "dur": 232
+    },
+    {
+     "arq": "1B2Q9hYIM85sZhTGXuvi1qScQM5tls3TD",
+     "disco": "2381c898",
+     "titulo": "Mineiro Pau",
+     "artista": "Martinho da Vila",
+     "dur": 260
+    },
+    {
+     "arq": "1FNiVGXdI-J5ka2PMPjOHeDL2WZ4E0x5S",
+     "disco": "4eee64b8",
+     "titulo": "Iguais",
+     "artista": "Zimbra",
+     "dur": 211
+    },
+    {
+     "arq": "1zHQADIrBOGJ30COzf0jIGdeiHJPXCPsb",
+     "disco": "3c622303",
+     "titulo": "Trem Fantasma",
+     "artista": "Lenine",
+     "dur": 193
+    },
+    {
+     "arq": "1HRREUSnT9N910ZCcnvHRtPNGRWVTb1JB",
+     "disco": "454bf2f4",
+     "titulo": "Canoeiro Do Araguaia",
+     "artista": "Frankito Lopes",
+     "dur": 148
+    },
+    {
+     "arq": "1PTRRjmOv8abe6OhW6hQmbvH0KZvNcQ1-",
+     "disco": "8b23a09f",
+     "titulo": "Forró na Serra Negra",
+     "artista": "Pedro Lima",
+     "dur": 138
+    }
+   ],
+   "ref": "zcxvvno8",
+   "aviso": "Não há dado de gênero do artista, então não dá para filtrar só mulheres; e como não há letras, o tema Minas Gerais foi buscado só nos nomes das músicas."
   }
  ],
- "atualizado": "2026-11-30T02:36:08Z",
+ "atualizado": "2026-11-30T02:39:54Z",
  "falhas": [
   {
    "ref": "hdn41of1",
