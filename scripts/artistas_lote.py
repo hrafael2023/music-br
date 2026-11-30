@@ -160,6 +160,8 @@ def completar_local(artistas, nomes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sem-mb", action="store_true", help="só as etapas do Wikidata")
+    ap.add_argument("--busca-wd", action="store_true",
+                    help="também procura por nome no Wikidata quem não casou (lento: ~2 consultas por artista; no piloto achou ~2%%)")
     a = ap.parse_args()
     cat = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
     i = cat["colunas"].index("artista")
@@ -193,9 +195,9 @@ def main():
                 artistas[n] = registro_wd(escolher(c), parcial=p); casados += 1
     print("casados pelo lote do Wikidata:", casados, flush=True)
 
-    # 2) busca por nome no Wikidata
+    # 2) busca por nome no Wikidata (opcional: lenta e acha pouco)
     extra = 0
-    for k, n in enumerate([n for n in nomes if not artistas.get(n)], 1):
+    for k, n in enumerate([n for n in nomes if not artistas.get(n)] if a.busca_wd else [], 1):
         try:
             qid = mb.wd_busca(n)
         except mb.ErroConsulta:

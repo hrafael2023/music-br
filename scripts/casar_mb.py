@@ -234,7 +234,7 @@ def busca_artista(nome, mbid=None):
 
 
 WD_API = "https://www.wikidata.org/w/api.php?"
-UF_CLASSE = "Q485258"  # estado do Brasil
+UF_CLASSES = {"Q485258", "Q20617590"}  # unidade federativa / estado do Brasil (o Wikidata usa as duas)
 _ent = {}
 
 
@@ -265,6 +265,13 @@ def _rotulo(e):
     return (l.get("pt") or l.get("en") or {}).get("value")
 
 
+def eh_estado(e):
+    """Estado brasileiro: pela classe no Wikidata ou, como reserva, lugar do Brasil com nome de estado."""
+    if UF_CLASSES & set(_valores(e, "P31")):
+        return True
+    return BRASIL in _valores(e, "P17") and norm(_rotulo(e)) in {norm(x) for x in ESTADOS} and not {"Q515", "Q3184121"} & set(_valores(e, "P31"))
+
+
 def subir_uf(lugares):
     """{lugar_qid: uf_qid}: sobe "localizado em" (P131) até um estado, no máximo 6 níveis, um nível por rodada."""
     lugares = [x for x in dict.fromkeys(lugares) if x]
@@ -274,7 +281,7 @@ def subir_uf(lugares):
         proximos = {}
         for l, nivel in atual.items():
             for x in nivel:
-                if UF_CLASSE in _valores(_ent.get(x), "P31"):
+                if eh_estado(_ent.get(x)):
                     uf[l] = x
                     break
             else:
