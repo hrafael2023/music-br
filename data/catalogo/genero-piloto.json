@@ -1,0 +1,1809 @@
+{
+"gerado": "2026-11-30T02:52:51Z",
+"artistas": {
+"14 Bis": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"3 Way": {
+"genero": "desconhecido"
+},
+"38MilManos": {
+"genero": "desconhecido"
+},
+"7º Selo": {
+"genero": "desconhecido"
+},
+"A Barata Oriental": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"A Corte": {
+"genero": "desconhecido"
+},
+"A Sangue Frio": {
+"genero": "desconhecido"
+},
+"A6": {
+"genero": "desconhecido"
+},
+"Adelmo Arcoverde, João Lira & Roberto Corrêa": {
+"genero": "masculino",
+"fonte": "partes",
+"partes": [
+"masculino",
+"masculino",
+"masculino"
+],
+"estimativa": true
+},
+"Advertência Criminal": {
+"genero": "desconhecido"
+},
+"Afrolirismos": {
+"genero": "desconhecido"
+},
+"Againe": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Agnaldo Timóteo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Agregados FDR": {
+"genero": "desconhecido"
+},
+"Airto Moreira": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Albertinho Fortuna": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Alfa MCs": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Aline, Toninho Horta, Beto Lopes, Helvius Vilela & Bernard Aygaoux": {
+"genero": "desconhecido",
+"partes": [
+"feminino",
+"masculino",
+"masculino",
+"desconhecido"
+]
+},
+"Almir Guineto": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Almir Sater": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Aloyr Mendes": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Aloysio de Oliveira": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Alpha Asian Malaria": {
+"genero": "desconhecido"
+},
+"Amado Batista": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Amiri": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Ana Maria": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Ana Mazzotti": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Ana Preta": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"André Barbosa Filho": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Anna Maria Kieffer": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Anthares": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Antraz": {
+"genero": "desconhecido"
+},
+"Aquarela Carioca": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Arco Iris": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Armandinho (2)": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Arte no Escuro": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Arthur Moreira Lima": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Asú": {
+"genero": "desconhecido"
+},
+"Attomica": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Autoramas": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Azymuth": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Baby": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Baden Powell": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Balbela": {
+"genero": "desconhecido"
+},
+"Banda Gentileza": {
+"genero": "grupo",
+"fonte": "wikidata"
+},
+"Banda de Pau e Corda": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Bartolo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Baú do Oito Baixos": {
+"genero": "desconhecido"
+},
+"Beach Combers": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Bebel Gilberto": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Belchior": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Benedito Nunes": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Benito Di Paula": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Beto Chocolate": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Big Ugli Ci": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Bivolt": {
+"genero": "feminino",
+"fonte": "wikidata"
+},
+"Bob Fleming": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Bois de Gerião": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Boogarins": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Borrachinha & Alventino Cavalcante": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"masculino"
+]
+},
+"Brisa Flow": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Brito Lucena": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Bruno Berle": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Bruno Real": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Bruno Souto": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Bughouse": {
+"genero": "desconhecido"
+},
+"Cadu Tenório": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Calibre Sonoro": {
+"genero": "desconhecido"
+},
+"Camarão": {
+"genero": "desconhecido"
+},
+"Canaviera": {
+"genero": "desconhecido"
+},
+"Cancro": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Candeia": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Cantor Dom": {
+"genero": "masculino",
+"fonte": "nome (título)"
+},
+"Capilé": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Castellucci": {
+"genero": "desconhecido"
+},
+"Cazuza": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Celso Viáfora": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Certo Porcos!": {
+"genero": "desconhecido"
+},
+"Chaotic System": {
+"genero": "desconhecido"
+},
+"Chevmous": {
+"genero": "desconhecido"
+},
+"Chico Buarque": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Chimpanzé Clube Trio": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Churrus": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Cid Gray": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Cinval Coco Grude": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Cirio": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Clara Nunes": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Conjunto Ambar": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Conjunto El-Son 7": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Conjunto Super Som TA": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Conjunto e Côro Infantil CBS": {
+"genero": "misto",
+"fonte": "partes",
+"partes": [
+"grupo",
+"grupo"
+]
+},
+"Conversa Brasileira": {
+"genero": "desconhecido"
+},
+"Corpse Grinder": {
+"genero": "desconhecido"
+},
+"Cronista do Morro": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Crucificados": {
+"genero": "desconhecido"
+},
+"Céu": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Cícero": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Código de Idéias": {
+"genero": "desconhecido"
+},
+"D.Preto": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"DJ Alpiste": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"DJ Caique": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"DJ Dolores": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"DJ Hum": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Dabliueme": {
+"genero": "desconhecido"
+},
+"Dada Hotel": {
+"genero": "desconhecido"
+},
+"Dalva de Oliveira": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Danilo Caymmi": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Danni Guerra": {
+"genero": "desconhecido"
+},
+"DeFalla": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Deafkids": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Desculpa": {
+"genero": "desconhecido"
+},
+"Dexter": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Diagonal": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Diana Pequeno": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Dick Farney": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Diego Tavares": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Dilermando Reis": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Dilermando Reis & Francisco Petrônio": {
+"genero": "masculino",
+"fonte": "partes",
+"partes": [
+"masculino",
+"masculino"
+],
+"estimativa": true
+},
+"Diomedes Chinaski": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Djonga": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Dom Salvador": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Dominguinhos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Doris Monteiro & Miltinho": {
+"genero": "misto",
+"fonte": "partes",
+"partes": [
+"feminino",
+"masculino"
+],
+"estimativa": true,
+"mulheres": true
+},
+"Echorec Face": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Ederaldo Gentil": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Edith Veiga": {
+"genero": "feminino",
+"fonte": "wikidata"
+},
+"El Gaucho E Seu Conjunto": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"El Toro Fuerte": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Elba Ramalho": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Eliana Pittman": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Elino Julião & Jacinto Silva": {
+"genero": "masculino",
+"fonte": "partes",
+"partes": [
+"masculino",
+"masculino"
+],
+"estimativa": true
+},
+"Elis Regina": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Elza Soares": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Ema Stoned": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Erasmo Carlos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Evinha": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Expressão Ativa": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"F.U.G.A": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"FBC & Vhoor": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Fafá de Belém": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Fagner": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Família Facção": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Fausto Canova": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Felipe Bedetti": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Fernando Brant": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Filipe Ret": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Flora Matos": {
+"genero": "feminino",
+"fonte": "wikidata"
+},
+"Frankito Lopes": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Fábio Brazza & Mortão VMG": {
+"genero": "desconhecido",
+"partes": [
+"masculino",
+"desconhecido"
+]
+},
+"GDE": {
+"genero": "desconhecido"
+},
+"Gabriela": {
+"genero": "feminino",
+"fonte": "wikidata"
+},
+"Gal Costa": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Galega": {
+"genero": "desconhecido"
+},
+"Galinha Preta": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Gang 90": {
+"genero": "desconhecido"
+},
+"Garotos da Rua": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Genival Lacerda": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"George Belasco & O Cão Andaluz": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Geraldo Tavares": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Gerônimo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Giancarlo Rufatto": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Gilberto Gil": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Golden Boys": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Gonzaguinha do Baião": {
+"genero": "desconhecido"
+},
+"Goribeatzz & Sujoground": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"desconhecido"
+]
+},
+"Grisa": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Grupo Asa Branca": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Grupo Coração Do Brasil": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Grupo Fundo De Quintal": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Grupo Pentagrama": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Grupo Porco": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Grupo Xodó": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Guerra Peixe": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Guilherme Arantes": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Gustavito, Luizga & Nanan": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"desconhecido",
+"desconhecido"
+]
+},
+"Gustavo Galo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Heitor Villa-Lobos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Hermeto Pascoal": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Hugo Dos Santos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Hyldon": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Impurity": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Inocentes": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Inverness": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Irma Ferreira": {
+"genero": "feminino",
+"fonte": "nome (título)"
+},
+"Itamar Assumpção": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Itamar Assumpção & Naná Vasconcelos": {
+"genero": "misto",
+"fonte": "partes",
+"partes": [
+"masculino",
+"feminino"
+],
+"estimativa": true,
+"mulheres": true
+},
+"Ivan Lins": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Jacinto Limeira": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Jacinto Silva": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Jackson do Pandeiro": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Jamelão": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Jards Macalé": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Jedias Hertz": {
+"genero": "desconhecido"
+},
+"Jerry Adriani": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Joe Pass & Paulinho da Costa": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Jorge Silva do Recife": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Jota Quest": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"João Brasil": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"João Donato": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"João Merín, Yaan & Laiô": {
+"genero": "desconhecido",
+"partes": [
+"masculino",
+"desconhecido",
+"masculino"
+]
+},
+"Joãozinho do Exu": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Julinho & Xinoca": {
+"genero": "desconhecido",
+"partes": [
+"masculino",
+"desconhecido"
+]
+},
+"Junio Barreto": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"K-Ximbinho": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Karne Krua": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Kauan Marco": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Kid Abelha": {
+"genero": "grupo",
+"mulheres": true,
+"fonte": "musicbrainz"
+},
+"Kiko Dinucci": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Kleiton & Kledir": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Lafayette": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Laurindo Almeida": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Leny Andrade": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Leoni": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Living In The Shit": {
+"genero": "desconhecido"
+},
+"Lobão": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Loomer": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Los Hermanos": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Lucrezia Borgia": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Luiz Bonfá": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luiz Caldas": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luiz Carlos Clay": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luiz Gonzaga": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luiz Melodia": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luiz Nascimento": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Luiz Rocha": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luiz Wanderley": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Luma Schiavon": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Lupe de Lupe": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Luperce Miranda": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"MC Luuky": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"MPB4 & Toquinho": {
+"genero": "desconhecido",
+"partes": [
+"grupo",
+"desconhecido"
+]
+},
+"MV Bill": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Mac Rybell": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Mad Chicken": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Mahmundi": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Manduka": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Marcelo Birck": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Margareth Menezes": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Maria Creuza": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Marinalva": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Marinês": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Marisa Monte": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Martinha": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Maurilio E Seu Conjunto": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Max de Castro": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Maysa": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Messias Lima": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Metá Metá": {
+"genero": "grupo",
+"mulheres": true,
+"fonte": "musicbrainz"
+},
+"Michael Sullivan": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Miltinho": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Ministério Éfeso": {
+"genero": "desconhecido"
+},
+"Monstromorgue": {
+"genero": "desconhecido"
+},
+"Mopho": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Moraes Moreira": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Moreira da Silva": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Motormama": {
+"genero": "desconhecido"
+},
+"Muepetmo": {
+"genero": "desconhecido"
+},
+"Mulamba": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Mutilator": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"NX Zero": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Naissius": {
+"genero": "desconhecido"
+},
+"Nando Cordel": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Naná Vasconcelos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Narguilé Hidromecânico": {
+"genero": "desconhecido"
+},
+"Nazaré Pereira": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Negro Leo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Nei Lisboa": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Nevilton": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Nico Gomez": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Nina Becker & Marcelo Callado": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Noca Do Acordeon": {
+"genero": "desconhecido"
+},
+"Noite Ilustrada": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Numismata": {
+"genero": "desconhecido"
+},
+"O Garfo": {
+"genero": "desconhecido"
+},
+"Odair José": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Odysséa & Durval Ribeiro": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"masculino"
+]
+},
+"Orlando Dias": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Orlando Silveira e Seu Conjunto": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Orquestra Albatroz": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Orquestra Rio de Janeiro": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Orquestra Sinfônica Brasileira & Associação de Canto Coral": {
+"genero": "misto",
+"fonte": "partes",
+"partes": [
+"grupo",
+"grupo"
+]
+},
+"Orquestra Sinfônica da EMUFMG": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Orquestra Som Bateau": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Orquestra Tropical": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Orquestra de Cordas da Camerata de Curitiba": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Os Massa": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Os Mutantes": {
+"genero": "grupo",
+"mulheres": true,
+"fonte": "musicbrainz"
+},
+"Os Pedrero": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Os Porretas": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Os Replicantes": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Os Rouxinóis e Pachequinho e sua Orquestra": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Osvaldo Nunes & The Pop's": {
+"genero": "misto",
+"fonte": "partes",
+"partes": [
+"masculino",
+"grupo"
+]
+},
+"Oswaldo Montenegro": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Paolo Ravley": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Papa Poluição": {
+"genero": "desconhecido"
+},
+"Patife Band": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Patrulha do Espaço": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Paura": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Pedro Sertanejo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Pelvs": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Periferia SxAx": {
+"genero": "desconhecido"
+},
+"Pery Ribeiro": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Pinto do Acordeon": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Pixinguinha": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Poly": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Ponta de Rama": {
+"genero": "desconhecido"
+},
+"Portinho e Sua Orquestra": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"Pratanes": {
+"genero": "desconhecido"
+},
+"Projota": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Pupilas Dilatadas": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Père Lachaise": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Pélico": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Péricles Cavalcanti": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Pública": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Quarto Quarto": {
+"genero": "desconhecido"
+},
+"Quinteto Violado": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"RPM": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Raimundo Soldado": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Raimundos": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Rakta": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Raphael Rabello": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Raul Seixas": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Raça Negra": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Red Meat": {
+"genero": "desconhecido"
+},
+"Rick Ferreira": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Riegulate": {
+"genero": "desconhecido"
+},
+"Ro Araujo": {
+"genero": "desconhecido"
+},
+"Roberto Carlos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Roberto Reggiani": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Rodrigo Caê": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Rolando Boldrin": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Ronald Golias": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Rosa Passos": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Rubinho do Vale & Cláudia Duarte": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Ruy Maurity": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Sagrados Anônimos": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Sain": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Samba de Coco Raízes de Arcoverde": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Sangue de Bode": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Sarah Guedes": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Sarcófago": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Satanique Samba Trio": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Scumbags": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Sebastião Tapajós": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Sepultura": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Sergio Mendes": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Sergio Ricardo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Severino Januário": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Silva": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Simone": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Sintony": {
+"genero": "desconhecido"
+},
+"Sociedade Nua": {
+"genero": "desconhecido"
+},
+"Soulfly": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Spainy & Trutty": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"desconhecido"
+]
+},
+"Stefanie": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Stela Campos": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Sugar Kane": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"São Paulo Underground": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Sérgio Machado": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Sérgio Reis": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Síntese, Akilez, Kiko Dinucci & Thiago França": {
+"genero": "desconhecido",
+"partes": [
+"grupo",
+"desconhecido",
+"desconhecido",
+"masculino"
+]
+},
+"Só Pra Contrariar": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Talita Avelino": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Tangolo Mangos": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Tantão e os Fita": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Tape Rec": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Tavinho Moura": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Terezinha do Acordeon": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Terreno Baldio": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"The Catchup Boys": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"The Fevers": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"The Jet Black's": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"The Jones": {
+"genero": "grupo",
+"fonte": "nome"
+},
+"The Orange Disaster": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Thiagão": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Tiago Malta": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Tiago Terras": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Tim Maia": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Tião Carreiro & Pardinho": {
+"genero": "desconhecido",
+"partes": [
+"masculino",
+"desconhecido"
+]
+},
+"Todos os Caetanos do Mundo": {
+"genero": "grupo",
+"fonte": "wikidata"
+},
+"Tom & Dito": {
+"genero": "masculino",
+"fonte": "partes",
+"partes": [
+"masculino",
+"masculino"
+],
+"estimativa": true
+},
+"Tom Zé": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Tonico & Tinoco": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Toquinho": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Torture Squad": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Treeuno": {
+"genero": "desconhecido"
+},
+"Trilha $onora do Gueto": {
+"genero": "desconhecido"
+},
+"Trio 3D": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Trio Irakitan": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Trio Nordestino": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Tunico e os Pirados": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"grupo"
+]
+},
+"Turibio Santos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Uakti": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Ultrópico Solar": {
+"genero": "desconhecido"
+},
+"Under Pressure": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Vanguart": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Vanusa": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Verso Agressivo": {
+"genero": "desconhecido"
+},
+"Vicente Celestino": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Victor Assis Brasil": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Vinicius Lezo": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Vinícius Cantuária": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Visão de Rua": {
+"genero": "grupo",
+"fonte": "wikidata"
+},
+"Volkana": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Wado": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Waldir Azevedo": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Walter Santos": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Wanda Sá e João Donato": {
+"genero": "misto",
+"fonte": "partes",
+"partes": [
+"feminino",
+"masculino"
+],
+"estimativa": true,
+"mulheres": true
+},
+"Wander Wildner": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Wanderley Cardoso": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Wanderléa": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Wills Tevs": {
+"genero": "desconhecido"
+},
+"Wilson Simonal": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Woyzeck": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Wry": {
+"genero": "grupo",
+"fonte": "musicbrainz"
+},
+"Xis": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Y3ll": {
+"genero": "desconhecido"
+},
+"Yamandu Costa": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Yzalú": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Zeca Baleiro": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Zeca Pagodinho": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Zimbra": {
+"genero": "grupo",
+"fonte": "wikidata"
+},
+"Zinho": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Zizi Possi": {
+"genero": "feminino",
+"fonte": "musicbrainz"
+},
+"Zumbi do Mato": {
+"genero": "grupo",
+"fonte": "wikidata"
+},
+"Zé Cupido": {
+"genero": "masculino",
+"fonte": "wikidata"
+},
+"Zé Gonzaga": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Zé Honório": {
+"genero": "masculino",
+"fonte": "musicbrainz"
+},
+"Zé Maurício": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Zé Paraíba": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"a_omori": {
+"genero": "desconhecido"
+},
+"u7r33m": {
+"genero": "desconhecido"
+},
+"Éfeso": {
+"genero": "desconhecido"
+}
+}
+}

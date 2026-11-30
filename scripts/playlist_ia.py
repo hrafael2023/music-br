@@ -32,6 +32,8 @@ ESQUEMA = {
         "estilos": {"type": "array", "items": {"type": "string", "enum": ["MPB", "ROCK-BRASIL"]},
                     "description": "vazio = qualquer"},
         "artistas": {"type": "array", "items": {"type": "string"}, "description": "só quando o pedido nomeia artistas"},
+        "generos_artista": {"type": "array", "items": {"type": "string", "enum": ["feminino", "masculino", "grupo", "grupo_feminino", "misto", "com_mulheres"]},
+                            "description": "gênero do artista; vazio = qualquer. Mulheres = feminino; vozes/participação feminina = com_mulheres"},
         "palavras_titulo": {"type": "array", "items": {"type": "string"},
                             "description": "palavras procuradas no NOME da música (sem acento importar); use para temas"},
         "quantidade": {"type": "integer", "description": "número de músicas; 0 quando o pedido fala em duração"},
@@ -41,7 +43,7 @@ ESQUEMA = {
         "aviso": {"type": "string",
                   "description": "o que do pedido NÃO dá para atender com os dados disponíveis (vazio se tudo deu)"},
     },
-    "required": ["titulo", "descricao", "ano_inicio", "ano_fim", "estados", "estilos", "artistas",
+    "required": ["titulo", "descricao", "ano_inicio", "ano_fim", "estados", "estilos", "artistas", "generos_artista",
                  "palavras_titulo", "quantidade", "minutos", "max_por_artista", "ordem", "aviso"],
     "additionalProperties": False,
 }
@@ -52,21 +54,24 @@ def resumo_acervo(faixas):
     anos = [int(f["ano"]) for f in faixas if f.get("ano")]
     ufs = collections.Counter(f["uf"] for f in faixas if f.get("uf"))
     estilos = collections.Counter(f["estilo"] for f in faixas if f.get("estilo"))
+    generos = collections.Counter(f["genero"] or "desconhecido" for f in faixas)
     return (f"Faixas disponíveis: {len(faixas)} (só os discos já inventariados, não o acervo todo).\n"
             f"Anos de lançamento: {min(anos) if anos else '?'} a {max(anos) if anos else '?'}.\n"
             f"Estilos: {dict(estilos)}.\n"
-            f"Estado de origem do artista conhecido em {sum(ufs.values())} faixas: {dict(ufs.most_common())}.\n")
+            f"Estado de origem do artista conhecido em {sum(ufs.values())} faixas: {dict(ufs.most_common())}.\n"
+            f"Gênero do artista por faixa: {dict(generos.most_common())}.\n")
 
 
 INSTRUCOES = """Você transforma pedidos de playlist em filtros para o acervo Music BR (música brasileira: MPB e rock brasileiro).
 
-Dados que existem por faixa: nome da música, artista, ano de lançamento do disco, estilo do disco (MPB ou ROCK-BRASIL), duração e, para parte dos artistas, o estado onde nasceu ou onde a banda se formou. NÃO existem: letra, tema, gênero detalhado, humor/clima, compositor, popularidade.
+Dados que existem por faixa: nome da música, artista, ano de lançamento do disco, estilo do disco (MPB ou ROCK-BRASIL), duração e, para parte dos artistas, o estado onde nasceu ou onde a banda se formou e o gênero do artista (feminino, masculino, grupo, grupo_feminino = banda só de mulheres, misto = dupla/parceria com homem e mulher). NÃO existem: letra, tema, gênero musical detalhado, humor/clima, compositor, popularidade.
 
 Como preencher:
 - Década: "anos 80" = 1980 a 1989. Sem período no pedido: 0 e 0.
 - Região: traduza para estados ("Nordeste" = os nove estados do Nordeste; "do Norte" = os sete do Norte).
 - Tema (ex.: "que falem de futebol"): não há letras; use palavras_titulo com 4 a 12 palavras típicas do tema que apareceriam no NOME de músicas (ex.: futebol, gol, bola, flamengo, maracanã, torcida, campeão), evitando palavras curtas que aparecem dentro de outras. Explique no aviso que o tema foi buscado só nos títulos.
 - Pedidos de clima/humor ("animado", "para dormir"): não dá para atender pelo clima; use estilo/época se ajudar e explique no aviso.
+- Gênero: "artistas mulheres", "cantoras" = ["feminino"]; "vozes femininas", "com mulheres" = ["com_mulheres"]; "bandas" = ["grupo", "grupo_feminino"]; "bandas de mulheres" = ["grupo_feminino"]; "cantores" = ["masculino"]. Sem menção: vazio. O gênero é conhecido só para parte dos artistas: diga no aviso que artistas sem essa informação ficaram de fora.
 - Quantidade x duração: preencha só um; sem nenhum dos dois, use quantidade 25.
 - max_por_artista: 1, a não ser que o pedido seja de poucos artistas (aí use o necessário para chegar à quantidade).
 - ordem "ano" quando o pedido sugerir cronologia; senão "aleatoria".
@@ -122,6 +127,7 @@ def main():
         anos=(f"{f['ano_inicio'] or 1900}-{f['ano_fim'] or 2100}" if (f["ano_inicio"] or f["ano_fim"]) else None),
         uf=",".join(f["estados"]) or None, estilo=",".join(f["estilos"]) or None,
         artista=",".join(f["artistas"]) or None, titulo_tem=None, palavras=f["palavras_titulo"] or None,
+        genero=",".join(f.get("generos_artista") or []) or None,
         n=max(1, min(f["quantidade"] or 25, 100)), minutos=min(f["minutos"], 300) or None,
         max_por_artista=max(1, f["max_por_artista"] or 1), ordem=f["ordem"], semente=None,
     )

@@ -84,6 +84,11 @@ def acervo():
         for nome, v in arts.items():
             if v and not v.get("erro"):
                 artistas[norm(nome)] = v
+    generos = {}  # gênero do artista (scripts/genero.py)
+    for p in sorted(glob.glob(os.path.join(RAIZ, "data", "catalogo", "genero-*.json"))):
+        with _abrir(p) as f:
+            for nome, g in json.load(f).get("artistas", {}).items():
+                generos[norm(nome)] = g
     faixas, vistos = [], set()
     for x in discos_inventariados():
             d = discos.get(x["disco_id"])
@@ -95,11 +100,13 @@ def acervo():
                 vistos.add(f["id"])
                 artista = f.get("artista") if d["artista"] == "VA" and f.get("artista") else d["artista"]
                 a = artistas.get(norm(artista)) or artistas.get(norm(d["artista"])) or {}
+                g = generos.get(norm(artista)) or (generos.get(norm(d["artista"])) if artista == d["artista"] else None) or {}
                 faixas.append({
                     "arq": f["id"], "disco": d["id"], "titulo": f.get("titulo") or f.get("arquivo"),
                     "artista": artista, "dur": round(f["duracao"]) if f.get("duracao") else None,
                     "ano": d.get("ano"), "estilo": d.get("estilo"), "uf": a.get("uf"),
                     "nascimento": a.get("nascimento"), "lugar": a.get("lugar"),
+                    "genero": g.get("genero"), "mulheres": bool(g.get("mulheres")) or g.get("genero") in ("feminino", "grupo_feminino"),
                 })
     return faixas
 
@@ -119,6 +126,9 @@ def escolher(faixas, a):
     if a.artista:
         alvo = {norm(x) for x in a.artista.split(",")}
         pool = [f for f in pool if norm(f["artista"]) in alvo]
+    if getattr(a, "genero", None):  # feminino, masculino, grupo, grupo_feminino, misto ou com_mulheres
+        alvos = {x.strip() for x in a.genero.split(",") if x.strip()}
+        pool = [f for f in pool if f["genero"] in alvos or ("com_mulheres" in alvos and f["mulheres"])]
     if a.titulo_tem:
         r = re.compile(a.titulo_tem, re.I)
         pool = [f for f in pool if r.search(f["titulo"] or "")]
@@ -182,6 +192,7 @@ def main():
     ap.add_argument("--estilo", help="estilos separados por vírgula (MPB, ROCK-BRASIL...)")
     ap.add_argument("--artista", help="artistas separados por vírgula")
     ap.add_argument("--titulo-tem", help="expressão no nome da música")
+    ap.add_argument("--genero", help="gênero do artista: feminino, masculino, grupo, grupo_feminino, misto, com_mulheres (vírgula)")
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--minutos", type=int)
     ap.add_argument("--max-por-artista", type=int, default=1)
