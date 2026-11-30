@@ -1032,7 +1032,12 @@
     else if (seg[0] === "numeros") paginaNumeros(params);
     else if (seg[0] === "playlists") paginaPlaylists();
     else if (seg[0] === "playlist") paginaPlaylist(decodeURIComponent(seg[1] || ""));
-    else if (seg[0] === "capas") { paginaInicio(); mostrarBotaoCapas(true); abrirCapas(); }
+    else if (seg[0] === "capas") {
+      // vale uma vez: mostra o botão, abre a janela e troca o endereço por "#/" (senão cada atualização reabria tudo)
+      history.replaceState(null, "", "#/");
+      pilha[pilha.length - 1] = "#/";
+      paginaInicio(); mostrarBotaoCapas(true); abrirCapas();
+    }
     else paginaInicio();
     var plAtual = seg[0] === "playlist" ? acharPl(decodeURIComponent(seg[1] || "")) : null;
     document.title = (plAtual ? plAtual.titulo + " · " : "") + (seg[0] === "artista" ? decodeURIComponent(seg.slice(1).join("/")) + " · " : seg[0] === "disco" && DB.porId[seg[1]] ? DB.porId[seg[1]].disco + " · " : "") + "Music BR";
@@ -1313,7 +1318,7 @@
   $("#cp-esconder").addEventListener("click", function () {
     ls(function () { localStorage.setItem(CHAVE_ESCONDER, "1"); });
     mostrarBotaoCapas();
-    $("#cp-msg").textContent = "Botão escondido. Para trazer de volta, abra o endereço do site com #/capas no final.";
+    $("#dlg-capas").close(); // fecha na hora: o ícone some do topo
   });
   mostrarBotaoCapas();
 
