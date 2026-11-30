@@ -102,6 +102,12 @@ ESPERAS_OCUPADO = [2, 2, 3, 3, 4, 6, 8, 10, 15, 20]
 STATS = {"ocupado": 0, "erro_rede": 0, "pedidos": 0}
 
 
+def get_cache(url):
+    """Só o que já está no cache (nenhuma consulta nova)."""
+    linha = _cache_db().execute("SELECT json FROM r WHERE url = ?", (url,)).fetchone()
+    return json.loads(linha[0]) if linha else None
+
+
 def _get(url, espera):
     for t in range(len(ESPERAS_OCUPADO)):
         if "musicbrainz.org" in url:

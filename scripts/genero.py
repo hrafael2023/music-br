@@ -110,9 +110,10 @@ def de_grupo(qid):
 
 def individual(nome, v):
     v = v or {}
-    if v.get("mbid"):
-        a = mb.get(mb.MB + f"artist/{v['mbid']}?" + urllib.parse.urlencode({"inc": "url-rels", "fmt": "json"})) or {}
-        tipo, gen = a.get("type"), a.get("gender")
+    if v.get("mbid") or v.get("genero_mb") or v.get("tipo"):
+        # o que já veio da busca do MusicBrainz; senão, só o cache (nenhuma consulta nova ao MusicBrainz)
+        a = (mb.get_cache(mb.MB + f"artist/{v['mbid']}?" + urllib.parse.urlencode({"inc": "url-rels", "fmt": "json"})) if v.get("mbid") else None) or {}
+        tipo, gen = a.get("type") or (v.get("tipo") if v.get("fonte") != "wikidata-lote" else None), a.get("gender") or v.get("genero_mb")
         if tipo in GRUPO_MB:
             return dict(de_grupo(v.get("wikidata")), fonte="musicbrainz")
         if tipo == "Person" and gen in ("Female", "Male"):
@@ -160,14 +161,21 @@ def main():
     ap.add_argument("--todos", action="store_true")
     a = ap.parse_args()
     cat = os.path.join(RAIZ, "data", "catalogo")
-    arq_mb = os.path.join(cat, "mb-acervo.json" if a.todos else "mb-piloto.json")
-    dados_mb = json.load(open(arq_mb, encoding="utf-8")).get("artistas", {}) if os.path.exists(arq_mb) else {}
+    # acervo: junta todos os arquivos de artistas (mb-acervo, mb-artistas…); piloto: só o do piloto
+    arqs = sorted(f for f in os.listdir(cat) if f.startswith("mb-") and f.endswith(".json")) if a.todos else ["mb-piloto.json"]
+    dados_mb, todos_nomes = {}, set()
+    for f in arqs:
+        if os.path.exists(os.path.join(cat, f)):
+            for n, v in json.load(open(os.path.join(cat, f), encoding="utf-8")).get("artistas", {}).items():
+                todos_nomes.add(mb.nfc(n))
+                if v and not v.get("erro"):
+                    dados_mb[mb.nfc(n)] = v
     if a.todos:
         planilha = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
         i = planilha["colunas"].index("artista")
         nomes = sorted({mb.nfc(l[i]) for l in planilha["discos"]} - {"VA"})
     else:
-        nomes = sorted(dados_mb)
+        nomes = sorted(todos_nomes)
     inicio, out = time.time(), {}
     for k, nome in enumerate(nomes, 1):
         v = dados_mb.get(nome)
