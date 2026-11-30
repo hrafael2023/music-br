@@ -891,12 +891,26 @@
       full.classList.toggle("com-lista", !!lista);
       if (!lista) { caixa.hidden = true; caixa.innerHTML = ""; return; }
       caixa.hidden = false;
-      caixa.innerHTML = '<div class="full-lista-cab"><span>' + (lista.rotulo ? "Na fila" : "Nesta playlist") + "</span><span>" + n(fila.length) + " músicas</span></div><ol>" +
-        fila.map(function (f, k) {
-          return '<li data-i="' + k + '" data-id="' + esc(f.id) + '"><span class="n">' + (k + 1) + '</span><span class="t"><b>' + esc(f.exibir) +
-            "</b><small>" + esc(artistaDe(f)) + '</small></span><span class="dur">' + (f.dur ? mmss(f.dur) : "") + "</span></li>";
-        }).join("") + "</ol>";
-      $$("#full-lista li").forEach(function (li) { li.onclick = function () { ir(Number(li.dataset.i)); }; });
+      if (lista.rotulo) return pintarJanela(); // shuffle do artista: só 10 músicas, andando junto com a reprodução
+      caixa.innerHTML = '<div class="full-lista-cab"><span>Nesta playlist</span><span>' + n(fila.length) + " músicas</span></div>" + itensFila(0, fila.length);
+      ligarFila();
+    }
+    var JANELA = 10;
+    function itensFila(ini, fim) {
+      return "<ol>" + fila.slice(ini, fim).map(function (f, j) {
+        var k = ini + j;
+        return '<li data-i="' + k + '" data-id="' + esc(f.id) + '"><span class="n">' + (k + 1) + '</span><span class="t"><b>' + esc(f.exibir) +
+          "</b><small>" + esc(artistaDe(f)) + '</small></span><span class="dur">' + (f.dur ? mmss(f.dur) : "") + "</span></li>";
+      }).join("") + "</ol>";
+    }
+    function ligarFila() { $$("#full-lista li").forEach(function (li) { li.onclick = function () { ir(Number(li.dataset.i)); }; }); }
+    // a música atual no topo e as 9 seguintes
+    function pintarJanela() {
+      var ini = Math.max(0, i), fim = Math.min(fila.length, ini + JANELA), resta = fila.length - ini - 1;
+      $("#full-lista").innerHTML = '<div class="full-lista-cab"><span>Na fila</span><span>' +
+        (resta > 0 ? n(resta) + " a seguir" : "última música") + "</span></div>" + itensFila(ini, fim);
+      ligarFila();
+      marcar();
     }
     // capa do disco da faixa atual (numa playlist muda a cada música)
     function mostrarCapa(d) {
@@ -914,6 +928,7 @@
     function ir(k) {
       if (k < 0 || k >= fila.length) return;
       i = k;
+      if (lista && lista.rotulo) pintarJanela();
       var f = fila[i], meu = ++pedido, d = discoDe(f), art = artistaDe(f), nome = nomeExibido(f, d.artista);
       mostrarCapa(d);
       $("#full-artista").textContent = art;
