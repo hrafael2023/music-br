@@ -606,3 +606,9 @@ footer .in { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
   .paginas button { padding: 9px 14px; font-size: 14px; }
 }
 .cp-dica { font-size: 12.5px; color: var(--texto-3); margin-top: -4px; }
+
+/* rodapé sempre no fim da tela (não fixo): o conteúdo ocupa o espaço que sobra.
+   border-box no body: com o player tocando, o rodapé para logo acima dele */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; }
+main { flex: 1 0 auto; width: 100%; box-sizing: border-box; min-height: 0; }
+.topo, footer { flex: none; }
