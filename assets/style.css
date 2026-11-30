@@ -598,3 +598,10 @@ footer .in { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .btn.ocupado, .btn.ocupado:hover { opacity: .8; cursor: progress; }
 .giro { width: 14px; height: 14px; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: girar .7s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .giro { animation-duration: 2s; } }
+
+/* paginação no celular/tablet: só anterior, página atual e próxima (desktop continua completo) */
+@media (max-width: 1024px), (pointer: coarse) and (max-width: 1366px) {
+  .paginas { flex-wrap: nowrap; gap: 8px; }
+  .paginas > span, .paginas button:not([aria-current]):not(:first-child):not(:last-child) { display: none; }
+  .paginas button { padding: 9px 14px; font-size: 14px; }
+}
