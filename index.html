@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=3.49">
+  <link rel="stylesheet" href="assets/style.css?v=3.50">
 </head>
 <body>
   <header class="topo">
@@ -47,12 +47,6 @@
 
   <main id="app"><div class="carregando">Carregando o acervo…</div></main>
 
-  <footer>
-    <div class="in">
-      <span><b>Music BR</b> · dados da <a id="link-planilha" target="_blank" rel="noopener">planilha MUSICBR</a> · capas e músicas do Google Drive</span>
-      <span><span id="atualizado"></span> · <b class="versao">v3.49</b></span>
-    </div>
-  </footer>
 
   <div class="player" id="player" hidden>
     <div class="pl-progresso"><input type="range" id="pl-pos" min="0" max="1000" value="0" aria-label="Posição na faixa"></div>
@@ -163,6 +157,7 @@
         <span><b>Instalar o app</b><small>Music BR na tela inicial, em tela cheia</small></span>
       </button>
     </div>
+    <p class="gaveta-pe"><span id="atualizado"></span> · <b class="versao">v3.50</b></p>
   </dialog>
 
   <dialog class="dlg" id="dlg-drive" aria-labelledby="dv-titulo">
@@ -211,8 +206,8 @@
   </dialog>
 
   <div class="dica-flutuante" id="dica" role="tooltip"></div>
-  <script src="assets/config.js?v=3.49"></script>
-  <script src="assets/drive.js?v=3.49"></script>
-  <script src="assets/app.js?v=3.49"></script>
+  <script src="assets/config.js?v=3.50"></script>
+  <script src="assets/drive.js?v=3.50"></script>
+  <script src="assets/app.js?v=3.50"></script>
 </body>
 </html>

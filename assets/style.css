@@ -666,3 +666,8 @@ main { flex: 1 0 auto; width: 100%; box-sizing: border-box; min-height: 0; }
 .gv-item[aria-checked="true"] .liga { background: var(--tinta); }
 .gv-item[aria-checked="true"] .liga::after { transform: translateX(16px); }
 .gv-item.drive-btn.on, #atualizar.gv-item.girando { color: var(--tinta); border-color: var(--linha); }
+
+/* data do catálogo e versão no pé do menu lateral (o rodapé do site saiu) */
+.gaveta-pe { margin: auto 0 0; padding: 16px 22px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); font-size: 12.5px; color: var(--texto-3); }
+.gaveta-pe b { color: var(--tinta); font-weight: 600; }
+main { padding-bottom: 32px; }

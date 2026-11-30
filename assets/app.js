@@ -1428,7 +1428,6 @@
     pintarTema();
   };
 
-  $("#link-planilha").href = CFG.planilha || "#";
 
   /* ---------- app instalável (PWA) ---------- */
   if ("serviceWorker" in navigator) {
