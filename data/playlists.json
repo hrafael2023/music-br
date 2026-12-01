@@ -366,9 +366,58 @@
    ],
    "ref": "2n7sdfgs",
    "aviso": "Não há letras no acervo: o tema foi buscado só nos títulos das músicas."
+  },
+  {
+   "id": "cancoes-de-bh",
+   "titulo": "Canções de BH",
+   "descricao": "Cinco músicas de artistas mineiros com Belo Horizonte e seus lugares no título.",
+   "pedido": "5 musicas sobre Belo Horizonte por artistas mineiros",
+   "criada": "2026-12-01",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1VHqbbFZ_tK8XX_bi7mcnAVM2oSQmWPob",
+     "disco": "1a736c22",
+     "titulo": "belo horizonte",
+     "artista": "Ladston Do Nascimento",
+     "dur": 203
+    },
+    {
+     "arq": "12R8rNiPl3hcn5gDxOkSMIo95aeyyyAzW",
+     "disco": "3b79efbd",
+     "titulo": "Abhorrence/Outro",
+     "artista": "Impurity",
+     "dur": 101
+    },
+    {
+     "arq": "1j09BVIZaA8QMUNP-SuhmILbYVk7_Tiyv",
+     "disco": "61870cf1",
+     "titulo": "Belo Horizonte",
+     "artista": "Beto Guedes",
+     "dur": 155
+    },
+    {
+     "arq": "1D6SoYijYsJ4QWJFyNXBBSB8yUQ6l9jvX",
+     "disco": "cec02764",
+     "titulo": "Horizonte Vertical",
+     "artista": "Lô Borges",
+     "dur": 278
+    },
+    {
+     "arq": "17R4Zj8LA-93t7Cugj9CGB-kZujiRQiGr",
+     "disco": "98993ed0",
+     "titulo": "Além do horizonte",
+     "artista": "Jota Quest",
+     "dur": 278
+    }
+   ],
+   "ref": "p8et4hyh",
+   "aviso": "Não há letras no acervo: o tema Belo Horizonte foi buscado só nos títulos das músicas. Artistas sem estado de origem conhecido ficaram de fora."
   }
  ],
- "atualizado": "2026-12-01T01:52:09Z",
+ "atualizado": "2026-12-01T17:42:49Z",
  "falhas": [
   {
    "ref": "hdn41of1",
