@@ -317,9 +317,58 @@
    ],
    "ref": "6e4k8nmu",
    "aviso": "Não há letras no acervo: o tema futebol foi buscado só nos títulos das músicas. O estado de origem é conhecido só para parte dos artistas; os demais ficaram de fora."
+  },
+  {
+   "id": "contatos-imediatos",
+   "titulo": "Contatos Imediatos",
+   "descricao": "Cinco músicas brasileiras com títulos que remetem a extraterrestres, discos voadores e o espaço sideral.",
+   "pedido": "Playlist com 5 músicas sobre extraterrestres",
+   "criada": "2026-12-01",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1YbtnpycC7xxbXxyoMs-82IBLCTdSv_7B",
+     "disco": "323d4d9e",
+     "titulo": "outro planeta",
+     "artista": "Milton Nascimento & Esperanza Spalding",
+     "dur": 126
+    },
+    {
+     "arq": "17ja2Ad3ZN3zrLwKrgq9wYMl3qxxsZv2_",
+     "disco": "e50eedbf",
+     "titulo": "Una Vez Mas",
+     "artista": "Alvarenga da Portela",
+     "dur": 164
+    },
+    {
+     "arq": "1zTvHeM5OHGY6mJlf4lvMbeMqnKO050zp",
+     "disco": "2f9cf5c0",
+     "titulo": "Nave",
+     "artista": "Febem & CESRV",
+     "dur": 156
+    },
+    {
+     "arq": "1Mdng2DI0Ijl-ecd6mre2MwkW-yFLoSNW",
+     "disco": "a7332dc6",
+     "titulo": "Planeta venus",
+     "artista": "Pepeu Gomes",
+     "dur": 192
+    },
+    {
+     "arq": "1BOaEyGjylHjyQ_p1uoRwB_UFakBwk-kp",
+     "disco": "892c486b",
+     "titulo": "O Astronauta...",
+     "artista": "Pery Ribeiro, Leny Andrade & Bossa Tres",
+     "dur": 382
+    }
+   ],
+   "ref": "2n7sdfgs",
+   "aviso": "Não há letras no acervo: o tema foi buscado só nos títulos das músicas."
   }
  ],
- "atualizado": "2026-11-30T22:34:50Z",
+ "atualizado": "2026-12-01T01:52:09Z",
  "falhas": [
   {
    "ref": "hdn41of1",
