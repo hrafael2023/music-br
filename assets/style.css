@@ -613,6 +613,14 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 main { flex: 1 0 auto; width: 100%; box-sizing: border-box; min-height: 0; }
 .topo, footer { flex: none; }
 
+/* busca: músicas encontradas (entre artistas e discos) */
+.busca-musicas li.extra { display: none; }
+.busca-musicas.aberta li.extra { display: grid; }
+.busca-musicas .ver-mais { padding: 16px 32px 24px; }
+.busca-musicas .mb-t { min-width: 0; display: grid; gap: 1px; }
+.busca-musicas .mb-t b { font-weight: 500; color: var(--tinta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.busca-musicas .mb-t small { font-size: 12px; color: var(--texto-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* busca: artistas encontrados, acima dos discos */
 .busca-artistas .artistas-cab { position: static; }
 .busca-artistas .artistas a.extra { display: none; }

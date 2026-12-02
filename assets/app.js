@@ -509,6 +509,92 @@
       (achados.length > MOSTRA_ARTISTAS ? '<div class="ver-mais"><button type="button" class="btn sec" id="ver-artistas">Ver todos os ' + n(achados.length) + " artistas</button></div>" : "") +
       "</section>";
   }
+
+  /* busca: músicas pelo nome (índice data/musicas.json, gerado do inventário do Drive; carrega só na primeira busca de texto).
+     Cada linha: título, disco, 3 últimos caracteres do arquivo no Drive e, em coletâneas, o artista da faixa. */
+  var MUSICAS = null, MOSTRA_MUSICAS = 15, LIMITE_MUSICAS = 300;
+  function carregarMusicas() {
+    if (!MUSICAS) {
+      MUSICAS = fetch("data/musicas.json?v=" + encodeURIComponent(DB.atualizado || ""))
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("índice de músicas indisponível")); })
+        .then(function (j) {
+          var cru = j.m.split("\n"), nor = norm(j.m).split("\n"), out = [], artN = {};
+          for (var k = 0; k < cru.length; k++) {
+            var c = cru[k].split("\t"), cn = nor[k].split("\t"), d = DB.porId[j.discos[c[1]]];
+            if (!d) continue;
+            var art = c[3] || d.artista;
+            out.push({ t: c[0], tn: cn[0], d: d, fim: c[2], art: art, an: c[3] ? cn[3] : (artN[d.artista] || (artN[d.artista] = norm(d.artista))) });
+          }
+          return out;
+        })
+        .catch(function (e) { MUSICAS = null; throw e; });
+    }
+    return MUSICAS;
+  }
+  function acharMusicas(todas, f) {
+    var alvo = f.texto.join(" "), achadas = [], total = 0;
+    for (var k = 0; k < todas.length; k++) {
+      var m = todas[k], noTitulo = 0, ok = true;
+      if (f.ano && m.d.ano !== f.ano) continue;
+      if (f.dec && !(m.d.ano >= f.dec && m.d.ano < f.dec + 10)) continue;
+      for (var w = 0; w < f.texto.length; w++) {
+        if (m.tn.indexOf(f.texto[w]) >= 0) noTitulo++;
+        else if (m.an.indexOf(f.texto[w]) < 0) { ok = false; break; }
+      }
+      if (!ok || !noTitulo) continue; // pelo menos uma palavra no nome da música (só o artista já aparece em "Artistas")
+      total++;
+      // ordem: nome idêntico, começa com a busca, todas as palavras no nome, parte no artista
+      var peso = m.tn === alvo ? 0 : m.tn.indexOf(alvo) === 0 ? 1 : noTitulo === f.texto.length ? 2 : 3;
+      if (achadas.length < 5000) achadas.push({ m: m, peso: peso });
+    }
+    achadas.sort(function (a, b) {
+      return a.peso - b.peso || a.m.tn.localeCompare(b.m.tn) || (a.m.d.ano || 9999) - (b.m.d.ano || 9999);
+    });
+    return { total: total, lista: achadas.slice(0, LIMITE_MUSICAS).map(function (a) { return a.m; }) };
+  }
+  function musicasDaBusca(f, hash) {
+    var box = $("#busca-musicas");
+    if (!box || !f.texto.length) return;
+    box.innerHTML = '<section class="painel-box busca-musicas"><div class="faixas-vazio">Procurando músicas…</div></section>';
+    carregarMusicas().then(function (todas) {
+      if (location.hash !== hash) return;
+      var r = acharMusicas(todas, f);
+      if (!r.total) { box.innerHTML = ""; return; }
+      box.innerHTML = '<section class="painel-box busca-musicas"><div class="secao-topo"><div><h2>' + n(r.total) + (r.total === 1 ? " Música" : " Músicas") + "</h2></div></div>" +
+        '<ol class="faixas">' + r.lista.map(function (m, k) {
+          return '<li data-k="' + k + '"' + (k >= MOSTRA_MUSICAS ? ' class="extra"' : "") + '><span class="n">' + (k + 1) + "</span>" +
+            '<span class="mb-t"><b>' + esc(titleCase(desembaralha(m.t))) + "</b><small>" + esc(m.art) + " · " + esc(m.d.disco) + "</small></span>" +
+            '<span class="tam">' + (m.d.ano || "") + "</span></li>";
+        }).join("") + "</ol>" +
+        (r.lista.length > MOSTRA_MUSICAS ? '<div class="ver-mais"><button type="button" class="btn sec" id="ver-musicas">Ver ' +
+          (r.total > r.lista.length ? "as " + n(r.lista.length) + " primeiras de " + n(r.total) : "todas as " + n(r.total)) + " músicas</button></div>" : "") +
+        "</section>";
+      var ver = $("#ver-musicas");
+      if (ver) ver.onclick = function () { $(".busca-musicas").classList.add("aberta"); ver.parentNode.remove(); };
+      $$(".busca-musicas li").forEach(function (li) { li.onclick = function () { tocarMusica(r.lista[Number(li.dataset.k)], li); }; });
+    }).catch(function () { box.innerHTML = ""; });
+  }
+  // toca a música dentro do disco dela (lista a pasta no Drive e acha o arquivo); sem Drive, abre a página do disco
+  function tocarMusica(m, li) {
+    if (!DriveBR.conectado()) { location.hash = urlDisco(m.d); return; }
+    li.classList.add("carregando-faixa");
+    DriveBR.disco(m.d).then(function (info) {
+      li.classList.remove("carregando-faixa");
+      if (!info || !info.faixas.length) { location.hash = urlDisco(m.d); return; }
+      nomesDoDisco(info.faixas, m.d.artista);
+      var cands = [];
+      info.faixas.forEach(function (f, k) { if (f.id.slice(-3) === m.fim) cands.push(k); });
+      var alvo = norm(desembaralha(m.t)), k = cands.length === 1 ? cands[0] : -1;
+      if (k < 0) {
+        (cands.length ? cands : info.faixas.map(function (_, j) { return j; })).some(function (j) {
+          if (norm(nomeExibido(info.faixas[j], m.d.artista)).indexOf(alvo) >= 0) { k = j; return true; }
+          return false;
+        });
+      }
+      if (k < 0) { location.hash = urlDisco(m.d); return; }
+      Player.tocar(m.d, info.faixas, k);
+    }).catch(function () { li.classList.remove("carregando-faixa"); location.hash = urlDisco(m.d); });
+  }
   function paginaDiscos(params) {
     var q = params.get("q") || "", tipo = params.get("tipo") || "";
     var ordem = params.get("ordem") || "recentes", pag = Math.max(1, Number(params.get("p")) || 1);
@@ -536,7 +622,7 @@
     var parte = lista.slice((pag - 1) * POR_PAGINA, pag * POR_PAGINA);
     var s = stats();
     function opt(v, r, atual) { return '<option value="' + esc(v) + '"' + (v === atual ? " selected" : "") + ">" + esc(r) + "</option>"; }
-    app.innerHTML = artistasDaBusca(f) + '<section class="painel-box"><div class="secao-topo"><div><h2>' + n(lista.length) + (lista.length === 1 ? " Disco" : " Discos") + "</h2></div></div>" +
+    app.innerHTML = artistasDaBusca(f) + '<div id="busca-musicas"></div><section class="painel-box"><div class="secao-topo"><div><h2>' + n(lista.length) + (lista.length === 1 ? " Disco" : " Discos") + "</h2></div></div>" +
       '<div class="filtros">' +
       '<select id="f-tipo" aria-label="Tipo">' + opt("", "Todos os tipos", tipo) + Object.keys(s.tipos).sort(function (a, b) { return a === "ÁLBUM" ? -1 : b === "ÁLBUM" ? 1 : a.localeCompare(b); }).map(function (k) { return opt(k, k, tipo); }).join("") + "</select>" +
       '<select id="f-ordem" aria-label="Ordem">' + opt("recentes", "Inseridos por último", ordem) + opt("artista", "Artista (A–Z)", ordem) + opt("disco", "Disco (A–Z)", ordem) +
@@ -551,7 +637,7 @@
           return '<tr><td class="ano">' + (d.ano || "—") + '</td><td><a href="' + urlDisco(d) + '">' + esc(d.disco) + "</a></td>" +
             '<td><a href="' + urlArtista(d.artista) + '">' + esc(d.artista) + '</a></td><td class="num">' + d.musicas + "</td></tr>";
         }).join("") + "</tbody></table>" + paginacao(pag, paginas)
-        : '<div class="vazio">Nada encontrado. Tente só o nome do artista, ou um ano como 1977.</div>') + "</section>";
+        : '<div class="vazio">Nenhum disco encontrado. Para discos, tente o nome do artista ou um ano como 1977.</div>') + "</section>";
 
     function ir(mud) {
       var p = new URLSearchParams(params);
@@ -562,6 +648,7 @@
     $("#f-tipo").onchange = function () { ir({ tipo: this.value }); };
     var verTodos = $("#ver-artistas");
     if (verTodos) verTodos.onclick = function () { $(".busca-artistas").classList.add("aberta"); verTodos.remove(); };
+    musicasDaBusca(f, location.hash);
     $("#f-ordem").onchange = function () { ir({ ordem: this.value === "recentes" ? "" : this.value }); };
     $$(".vistas button").forEach(function (b) {
       b.onclick = function () { ls(function () { localStorage.setItem("mbr-vista", b.dataset.vista); }); paginaDiscos(params); };
