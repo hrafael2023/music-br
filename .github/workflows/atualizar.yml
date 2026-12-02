@@ -1,7 +1,9 @@
 name: Atualizar catálogo
 
 # Lê a aba MUSICBR da planilha e regenera data/musicbr.json.
-# Só roda quando alguém pede: o ícone de atualizar no topo do site
+# Depois lê no Drive as músicas dos discos novos (para a busca por música e as playlists),
+# se o segredo GOOGLE_CONTA_SERVICO (chave da conta de serviço, somente leitura) estiver cadastrado.
+# Só roda quando alguém pede: o "Buscar novas inserções" no site
 # ou o botão "Run workflow" na aba Actions. Não há agendamento.
 # Se algo mudou, faz commit — e o GitHub Pages publica sozinho.
 on:
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +29,16 @@ jobs:
           python-version: "3.12"
       - name: Ler planilha
         run: python3 scripts/atualizar.py
+      - name: Músicas dos discos novos (Drive)
+        env:
+          CONTA_SERVICO: ${{ secrets.GOOGLE_CONTA_SERVICO }}
+        run: |
+          if [ -z "$CONTA_SERVICO" ]; then echo "Segredo GOOGLE_CONTA_SERVICO não cadastrado: as músicas dos discos novos ficam para depois."; exit 0; fi
+          pip install -q cryptography
+          umask 077
+          printf '%s' "$CONTA_SERVICO" > "$RUNNER_TEMP/conta-servico.json"
+          MUSICBR_CHAVE="$RUNNER_TEMP/conta-servico.json" python3 scripts/faixas_novas.py || echo "Falhou a leitura das músicas no Drive; o catálogo segue mesmo assim."
+          rm -f "$RUNNER_TEMP/conta-servico.json"
       - name: Commit se mudou
         run: |
           if git diff --quiet -- data; then echo "Nada novo na planilha."; exit 0; fi
