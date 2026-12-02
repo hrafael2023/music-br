@@ -423,7 +423,7 @@
       '<section class="painel-box"><div class="abertura"><span class="rotulo">Acervo de música brasileira</span>' +
       '<p class="sub">Busque por artista, disco, ano ou década. Capas e faixas vêm direto da pasta MUSICBR no Google Drive.</p>' +
       '<form class="busca-grande" data-busca role="search" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
-      '<input type="search" name="q" placeholder="Artista, disco ou ano (1977, anos 70)" aria-label="Buscar no acervo"><button class="btn" type="submit">Buscar</button></form>' +
+      '<input type="search" name="q" placeholder="Artista, música, disco ou ano (1977, anos 70)" aria-label="Buscar no acervo"><button class="btn" type="submit">Buscar</button></form>' +
       "</div>" + kpis(s, true) + "</section>" +
       '<section class="painel-box"><div class="secao-topo"><div><span class="rotulo">Novidades</span><h2>Adicionados recentemente</h2></div>' +
       '<a class="mais" href="#/discos">Ver todos os discos</a></div>' + avisoDrive() +
