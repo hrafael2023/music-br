@@ -375,10 +375,12 @@ def main():
     ap.add_argument("--semente", type=int, default=2026)
     ap.add_argument("--saida", default=os.path.join(RAIZ, "data", "catalogo", "mb-piloto.json"))
     ap.add_argument("--so-wikidata", action="store_true", help="refaz só a etapa do Wikidata usando o arquivo de saída")
-    ap.add_argument("--todos", action="store_true", help="acervo inteiro (saída data/catalogo/mb-acervo.json)")
+    ap.add_argument("--todos", action="store_true",
+                    help="acervo inteiro, só álbuns (saída data/catalogo/albuns-mb.json): os artistas vêm de mb-artistas.json "
+                         "(scripts/artistas_lote.py); grava a cada 200 discos e continua de onde parou")
     a = ap.parse_args()
     if a.todos and a.saida.endswith("mb-piloto.json"):
-        a.saida = os.path.join(RAIZ, "data", "catalogo", "mb-acervo.json")
+        a.saida = os.path.join(RAIZ, "data", "catalogo", "albuns-mb.json")
     if a.so_wikidata:
         salvo = json.load(open(a.saida, encoding="utf-8"))
         return finalizar(a, salvo["albuns"], salvo["artistas"])
@@ -389,13 +391,23 @@ def main():
         discos = discos[: a.amostra]
 
     inicio, albuns, artistas = time.time(), [], {}
+    feitos = {}
+    if a.todos:
+        arq = os.path.join(RAIZ, "data", "catalogo", "mb-artistas.json")
+        artistas = {n: v for n, v in json.load(open(arq, encoding="utf-8"))["artistas"].items()} if os.path.exists(arq) else {}
+        if os.path.exists(a.saida):  # continua de onde parou (refaz só os que falharam)
+            feitos = {x["disco_id"]: x for x in json.load(open(a.saida, encoding="utf-8"))["albuns"] if not x.get("erro")}
+        print(f"discos: {len(discos)} · já feitos: {len(feitos)} · artistas conhecidos: {sum(1 for v in artistas.values() if v)}", flush=True)
     for k, d in enumerate(discos, 1):
         nome = nfc(d["artista"])
+        if d["id"] in feitos:
+            albuns.append(feitos[d["id"]])
+            continue
         try:
             alb, erro = busca_album(d), None
         except ErroConsulta:
             alb, erro = None, "consulta falhou"
-        if nome != "VA" and nome not in artistas:
+        if nome != "VA" and nome not in artistas and not a.todos:
             try:
                 artistas[nome] = busca_artista(nome, alb and alb.get("artista_mbid"))
             except ErroConsulta:
@@ -409,20 +421,29 @@ def main():
         albuns.append({"disco_id": d["id"], "artista": nome, "disco": nfc(d["disco"]), "ano": d["ano"], "mb": alb, "erro": erro})
         if k % (200 if a.todos else 25) == 0 or k == len(discos):
             ok = sum(1 for x in albuns if x["mb"])
+            if a.todos:
+                salvar_cache(True)
+                gravar(a, albuns, {})
             seg = time.time() - inicio
             print(f"{k}/{len(discos)} discos · {ok} álbuns casados · {sum(1 for v in artistas.values() if v)}/{len(artistas)} artistas · "
                   f"{seg / 3600:.1f} h · faltam ~{(len(discos) - k) * seg / k / 3600:.1f} h · "
                   f"pedidos {STATS['pedidos']} (ocupado {STATS['ocupado']}, rede {STATS['erro_rede']})", flush=True)
 
     salvar_cache(True)
+    if a.todos:  # artistas já foram tratados pelo artistas_lote.py
+        gravar(a, albuns, {})
+        print("pronto:", sum(1 for x in albuns if x["mb"]), "de", len(albuns), "álbuns casados ·", os.path.relpath(a.saida, RAIZ), flush=True)
+        return
     gravar(a, albuns, artistas)  # se o Wikidata falhar, o MusicBrainz já está salvo
     finalizar(a, albuns, artistas)
 
 
 def gravar(a, albuns, artistas):
     os.makedirs(os.path.dirname(a.saida), exist_ok=True)
+    tmp = a.saida + ".tmp"
     json.dump({"gerado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "semente": a.semente,
-               "albuns": albuns, "artistas": artistas}, open(a.saida, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+               "albuns": albuns, "artistas": artistas}, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    os.replace(tmp, a.saida)
 
 
 def finalizar(a, albuns, artistas):
