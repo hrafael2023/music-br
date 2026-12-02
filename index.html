@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=3.65">
+  <link rel="stylesheet" href="assets/style.css?v=3.66">
 </head>
 <body>
   <header class="topo">
@@ -62,6 +62,7 @@
       </div>
       <div class="pl-fim">
         <span class="pl-tempo"><span id="pl-t">0:00</span> / <span id="pl-d">0:00</span></span>
+        <button type="button" id="pl-letra" class="pl-letra bt-letra" aria-label="Letra da música" title="Letra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/><circle cx="18" cy="17" r="2.2"/><path d="M20.2 17V10.5"/></svg></button>
         <button type="button" id="pl-fechar" class="pl-fechar" aria-label="Fechar player">×</button>
       </div>
     </div>
@@ -71,7 +72,7 @@
   <section class="full" id="full" hidden aria-label="Tocando agora">
     <div class="full-in">
       <div class="full-topo">
-        <span aria-hidden="true"></span>
+        <button type="button" class="full-btn bt-letra" id="full-letra" aria-label="Letra da música" title="Letra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/><circle cx="18" cy="17" r="2.2"/><path d="M20.2 17V10.5"/></svg></button>
         <div class="full-de"><small id="full-de-rot">Tocando do disco</small><b id="full-disco"></b></div>
         <button type="button" class="full-btn" id="full-x" aria-label="Fechar o player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
@@ -91,6 +92,16 @@
       </div>
     </div>
     <div class="full-lista" id="full-lista" hidden></div>
+  </section>
+
+  <section class="letra" id="letra" hidden aria-label="Letra da música">
+    <div class="letra-topo">
+      <button type="button" class="full-btn" id="letra-voltar" aria-label="Voltar ao player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="letra-de"><small>Letra</small><b id="letra-titulo"></b><span id="letra-artista"></span></div>
+      <button type="button" class="letra-sinc" id="letra-sinc" aria-pressed="true" hidden title="A letra acompanha a música">Sincronizar</button>
+    </div>
+    <div class="letra-corpo" id="letra-corpo"></div>
+    <p class="letra-fonte" id="letra-fonte"></p>
   </section>
 
   <dialog class="dlg" id="dlg-atualizar" aria-labelledby="at-titulo">
@@ -157,7 +168,7 @@
         <span><b>Instalar o app</b><small>Music BR na tela inicial, em tela cheia</small></span>
       </button>
     </div>
-    <p class="gaveta-pe"><span id="atualizado"></span> · <b class="versao">v3.65</b></p>
+    <p class="gaveta-pe"><span id="atualizado"></span> · <b class="versao">v3.66</b></p>
   </dialog>
 
   <dialog class="dlg" id="dlg-drive" aria-labelledby="dv-titulo">
@@ -206,8 +217,8 @@
   </dialog>
 
   <div class="dica-flutuante" id="dica" role="tooltip"></div>
-  <script src="assets/config.js?v=3.65"></script>
-  <script src="assets/drive.js?v=3.65"></script>
-  <script src="assets/app.js?v=3.65"></script>
+  <script src="assets/config.js?v=3.66"></script>
+  <script src="assets/drive.js?v=3.66"></script>
+  <script src="assets/app.js?v=3.66"></script>
 </body>
 </html>

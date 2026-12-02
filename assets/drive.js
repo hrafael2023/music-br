@@ -410,6 +410,42 @@
     var f = achadas.filter(function (a) { return a.tipo === 3; })[0] || achadas[0];
     return f && f.blob.size > 1000 ? f.blob : null;
   }
+  /* ---------- letra embutida na música (ID3 USLT/ULT) ----------
+     Lê o começo da tag; se ela for maior (capa grande antes da letra), lê a tag inteira até 1 MB. */
+  function decodificar(b, enc) {
+    try {
+      if (enc === 0) return latin(b, 0, b.length);
+      if (enc === 1) return new TextDecoder("utf-16").decode(b);
+      if (enc === 2) return new TextDecoder("utf-16be").decode(b);
+      return new TextDecoder("utf-8").decode(b);
+    } catch (e) { return ""; }
+  }
+  function letraId3(b) {
+    var ver = b[3], pos = 10, tam = ss(b, 6) + 10, fim = Math.min(b.length, tam);
+    if (b[5] & 0x40 && ver >= 3) pos += ver === 4 ? ss(b, 10) : u32(b, 10) + 4;
+    while (pos + (ver === 2 ? 6 : 10) <= fim) {
+      var id, ft;
+      if (ver === 2) { id = latin(b, pos, pos + 3); ft = (b[pos + 3] << 16) | (b[pos + 4] << 8) | b[pos + 5]; pos += 6; }
+      else { id = latin(b, pos, pos + 4); ft = ver === 4 ? ss(b, pos + 4) : u32(b, pos + 4); pos += 10; }
+      if (!/^[A-Z0-9]{3,4}$/.test(id) || ft <= 0 || pos + ft > b.length) break;
+      if (id === "USLT" || id === "ULT") {
+        var enc = b[pos], c = fimTexto(b, pos + 4, enc); // codificação, idioma (3 bytes), descrição
+        var txt = decodificar(b.slice(c, pos + ft), enc).replace(/\u0000+$/, "").replace(/\r\n?/g, "\n").trim();
+        if (txt.length > 20) return txt;
+      }
+      pos += ft;
+    }
+    return null;
+  }
+  function letraEmbutida(faixa) {
+    var LIMITE = 1024 * 1024;
+    return trecho(faixa.id, 0, Math.max(0, Math.min(faixa.tam || LIMITE, 65536) - 1)).then(function (b) {
+      if (latin(b, 0, 3) !== "ID3") return null;
+      var tam = ss(b, 6) + 10;
+      if (tam <= b.length) return letraId3(b);
+      return trecho(faixa.id, 0, Math.min(tam, LIMITE) - 1).then(letraId3);
+    });
+  }
   function capaEmbutida(faixa) {
     var LIMITE = 4 * 1024 * 1024;
     var ultimo = Math.max(0, Math.min(faixa.tam || LIMITE, 65536) - 1);
@@ -538,6 +574,7 @@
     capasGuardadas: capasGuardadas,
     guardarCapaDisco: guardarCapaDisco,
     audio: audio,
-    urlStream: urlStream
+    urlStream: urlStream,
+    letraEmbutida: letraEmbutida
   };
 })();

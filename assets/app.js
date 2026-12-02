@@ -1002,7 +1002,8 @@
       titulo($("#pl-titulo"), nome);
       titulo($("#full-titulo"), nome);
       marcar();
-      var li = $('#faixas li[data-id="' + f.id + '"]');
+      letraDaFaixa(f);
+      var li =$('#faixas li[data-id="' + f.id + '"]');
       if (li) li.classList.add("carregando-faixa");
       $("#pl-sub").textContent = "carregando… · " + art;
       full.classList.add("baixando");
@@ -1042,6 +1043,141 @@
       });
     }
     function retitular() { if (fila[i]) { var t = nomeExibido(fila[i], discoDe(fila[i]).artista); titulo($("#pl-titulo"), t); titulo($("#full-titulo"), t); } }
+
+    /* ---------- letra ----------
+       1) LRCLIB (aberto, sem chave; traz a versão sincronizada quando existe); 2) a letra gravada no próprio MP3.
+       Nada é guardado no site: a letra é buscada na hora, para a música que está tocando. */
+    var painel = $("#letra"), corpo = $("#letra-corpo"), memoLetra = {}, letraAberta = false, letraAtual = null, linhaAtual = -1, mexeuEm = 0;
+    var sincLigada = ls(function () { return localStorage.getItem("mbr-letra-sinc"); }) !== "0";
+    function normL(s) { return norm(s).replace(/\(.*?\)|\[.*?\]/g, " ").replace(/[^a-z0-9]+/g, " ").trim(); }
+    function parecidoL(a, b) { a = normL(a); b = normL(b); return !!a && !!b && (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0); }
+    function lrclib(caminho, p) {
+      // nomes da planilha às vezes vêm com o acento separado da letra (NFD): o LRCLIB só acha na forma composta (NFC)
+      Object.keys(p).forEach(function (k) { if (typeof p[k] === "string") p[k] = p[k].normalize("NFC"); });
+      return fetch("https://lrclib.net/api/" + caminho + "?" + new URLSearchParams(p), { headers: { "Lrclib-Client": "MusicBR/1.0" } })
+        .then(function (r) { return r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error("LRCLIB " + r.status)); });
+    }
+    function lerLrc(txt) { // "[01:23.45] verso" → [{ t: 83.45, txt: "verso" }]
+      var out = [];
+      String(txt || "").split("\n").forEach(function (l) {
+        var m, tempos = [], re = /\[(\d+):(\d+(?:\.\d+)?)\]/g;
+        while ((m = re.exec(l))) tempos.push(Number(m[1]) * 60 + Number(m[2]));
+        var verso = l.replace(re, "").trim();
+        tempos.forEach(function (t) { out.push({ t: t, txt: verso }); });
+      });
+      return out.sort(function (a, b) { return a.t - b.t; });
+    }
+    function deLrclib(r) {
+      if (!r) return null;
+      if (r.instrumental) return { instrumental: true, fonte: "lrclib" };
+      if (!r.plainLyrics && !r.syncedLyrics) return null;
+      var linhas = r.syncedLyrics ? lerLrc(r.syncedLyrics) : null;
+      return { texto: r.plainLyrics || linhas.map(function (x) { return x.txt; }).join("\n"), linhas: linhas && linhas.length ? linhas : null, fonte: "lrclib" };
+    }
+    function buscarLetra(f) {
+      if (memoLetra[f.id]) return memoLetra[f.id];
+      var d = discoDe(f), art = artistaDe(f), nome = nomeExibido(f, d.artista), p = { artist_name: art, track_name: nome };
+      if (d.disco) p.album_name = d.disco;
+      if (f.dur) p.duration = Math.round(f.dur);
+      memoLetra[f.id] = lrclib("get", p).then(function (r) {
+        return deLrclib(r) || lrclib("search", { track_name: nome, artist_name: art }).then(function (lista) {
+          var bons = (lista || []).filter(function (c) {
+            return parecidoL(c.trackName, nome) && parecidoL(c.artistName, art) && (!f.dur || !c.duration || Math.abs(c.duration - f.dur) <= 8);
+          });
+          bons.sort(function (a, b) { return (!a.plainLyrics - !b.plainLyrics) || (!a.syncedLyrics - !b.syncedLyrics); });
+          return deLrclib(bons[0]);
+        });
+      }).catch(function () { return null; }).then(function (x) {
+        return x || DriveBR.letraEmbutida(f).then(function (t) { return t ? { texto: t, linhas: null, fonte: "arquivo" } : null; }, function () { return null; });
+      });
+      return memoLetra[f.id];
+    }
+    // ao trocar de música: já procura a letra (o ícone fica apagado quando não há)
+    function letraDaFaixa(f) {
+      $$(".bt-letra").forEach(function (b) { b.classList.remove("sem-letra"); });
+      buscarLetra(f).then(function (x) {
+        if (fila[i] !== f) return;
+        $$(".bt-letra").forEach(function (b) { b.classList.toggle("sem-letra", !x); });
+      });
+      if (letraAberta) pintarLetra();
+    }
+    function pintarLetra() {
+      var f = fila[i];
+      if (!f) return;
+      $("#letra-titulo").textContent = nomeExibido(f, discoDe(f).artista);
+      $("#letra-artista").textContent = artistaDe(f);
+      corpo.className = "letra-corpo";
+      corpo.innerHTML = '<p class="letra-msg">Procurando a letra…</p>';
+      $("#letra-fonte").textContent = "";
+      $("#letra-sinc").hidden = true;
+      letraAtual = null; linhaAtual = -1;
+      buscarLetra(f).then(function (x) {
+        if (fila[i] !== f || !letraAberta) return;
+        letraAtual = x;
+        if (!x) { corpo.innerHTML = '<p class="letra-msg">Não encontramos a letra desta música.</p>'; return; }
+        if (x.instrumental) { corpo.innerHTML = '<p class="letra-msg">Música instrumental.</p>'; return; }
+        var temSinc = !!x.linhas, sinc = temSinc && sincLigada;
+        $("#letra-sinc").hidden = !temSinc;
+        $("#letra-sinc").setAttribute("aria-pressed", String(sincLigada));
+        corpo.className = "letra-corpo" + (sinc ? " sinc" : "");
+        corpo.innerHTML = sinc
+          ? x.linhas.map(function (l, k) { return '<p data-k="' + k + '"' + (l.txt ? ">" + esc(l.txt) : ' class="pausa">') + "</p>"; }).join("")
+          : x.texto.split("\n").map(function (l) { return l.trim() ? "<p>" + esc(l) + "</p>" : '<p class="pausa"></p>'; }).join("");
+        $("#letra-fonte").innerHTML = x.fonte === "lrclib" ? 'Letra: <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>' : "Letra gravada no arquivo da música";
+        corpo.scrollTop = 0;
+        acompanhar(true);
+      });
+    }
+    // letra sincronizada: destaca o verso que está tocando e rola até ele (pausa a rolagem se a pessoa mexer na letra)
+    function acompanhar(forcar) {
+      if (!letraAberta || !letraAtual || !letraAtual.linhas || !sincLigada || trocando) return;
+      var t = audio.currentTime + 0.3, L = letraAtual.linhas, k = -1;
+      for (var j = 0; j < L.length && L[j].t <= t; j++) k = j;
+      if (k === linhaAtual && !forcar) return;
+      linhaAtual = k;
+      var agora = null;
+      $$("p[data-k]", corpo).forEach(function (p) {
+        var pk = Number(p.dataset.k);
+        p.classList.toggle("ja", pk < k);
+        p.classList.toggle("agora", pk === k);
+        if (pk === k) agora = p;
+      });
+      if (agora && Date.now() - mexeuEm > 4000) corpo.scrollTo({ top: Math.max(0, agora.offsetTop - corpo.clientHeight * 0.35), behavior: forcar ? "auto" : "smooth" });
+    }
+    ["wheel", "touchmove"].forEach(function (ev) { corpo.addEventListener(ev, function () { mexeuEm = Date.now(); }, { passive: true }); });
+    corpo.addEventListener("click", function (e) { // tocar num verso pula para ele
+      var p = e.target.closest("p[data-k]");
+      if (p && letraAtual && letraAtual.linhas && audio.duration) { audio.currentTime = letraAtual.linhas[Number(p.dataset.k)].t; mexeuEm = 0; }
+    });
+    function abrirLetra() {
+      if (!fila.length) return;
+      abrirFull();
+      letraAberta = true;
+      painel.hidden = false;
+      void painel.offsetWidth;
+      painel.classList.add("aberto");
+      full.classList.add("com-letra");
+      $$(".bt-letra").forEach(function (b) { b.classList.add("ativo"); b.setAttribute("aria-pressed", "true"); });
+      pintarLetra();
+    }
+    function fecharLetra() {
+      if (!letraAberta) return;
+      letraAberta = false;
+      painel.classList.remove("aberto");
+      full.classList.remove("com-letra");
+      $$(".bt-letra").forEach(function (b) { b.classList.remove("ativo"); b.setAttribute("aria-pressed", "false"); });
+      setTimeout(function () { if (!letraAberta) painel.hidden = true; }, 300);
+    }
+    $$(".bt-letra").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (letraAberta) fecharLetra(); else abrirLetra(); });
+    });
+    $("#letra-voltar").onclick = fecharLetra;
+    $("#letra-sinc").onclick = function () {
+      sincLigada = !sincLigada;
+      ls(function () { localStorage.setItem("mbr-letra-sinc", sincLigada ? "1" : "0"); });
+      mexeuEm = 0;
+      pintarLetra();
+    };
     var larguraJanela = window.innerWidth, tResize;
     window.addEventListener("resize", function () { // no celular a barra do navegador dispara resize: só refaz se a largura mudou
       if (window.innerWidth === larguraJanela) return;
@@ -1065,6 +1201,7 @@
     function fecharFull() {
       if (!aberta) return;
       aberta = false;
+      fecharLetra();
       full.classList.remove("aberto");
       full.style.transform = "";
       setTimeout(function () { if (!aberta) full.hidden = true; }, 320);
@@ -1136,6 +1273,7 @@
         var v = Math.round(audio.currentTime / audio.duration * 1000), pct = (audio.currentTime / audio.duration * 100).toFixed(2) + "%";
         [$("#pl-pos"), $("#full-pos")].forEach(function (el) { el.value = v; el.style.setProperty("--pos", pct); });
       }
+      acompanhar();
     });
     [$("#pl-pos"), $("#full-pos")].forEach(function (el) {
       el.addEventListener("input", function () { if (audio.duration) audio.currentTime = this.value / 1000 * audio.duration; });
