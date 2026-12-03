@@ -694,7 +694,7 @@ main { padding-bottom: 32px; }
 .pl-letra { background: none; border: 0; color: var(--texto-2); width: 36px; height: 36px; border-radius: var(--raio); display: grid; place-items: center; padding: 0; }
 .pl-letra svg { width: 19px; height: 19px; }
 .pl-letra:hover { color: var(--tinta); background: var(--painel-2); }
-.bt-letra.sem-letra { opacity: .35; }
+.bt-letra.sem-letra, .bt-letra:disabled { opacity: .3; cursor: default; }
 .bt-letra.ativo { color: var(--destaque); border-color: var(--destaque); }
 .letra {
   position: fixed; z-index: 72; top: 0; bottom: 0; right: 0; width: min(46vw, 620px);

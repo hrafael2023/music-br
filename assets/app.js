@@ -1180,11 +1180,21 @@
       return memoLetra[f.id];
     }
     // ao trocar de música: já procura a letra (o ícone fica apagado quando não há)
+    // sem letra (ou instrumental): o botão fica rebaixado e desabilitado, e a tela de letra fecha
+    function semLetra(nao) {
+      $$(".bt-letra").forEach(function (b) {
+        b.classList.toggle("sem-letra", nao);
+        b.disabled = nao;
+        b.title = nao ? "Sem letra para esta música" : "Letra";
+      });
+    }
     function letraDaFaixa(f) {
-      $$(".bt-letra").forEach(function (b) { b.classList.remove("sem-letra"); });
+      semLetra(false);
       buscarLetra(f).then(function (x) {
         if (fila[i] !== f) return;
-        $$(".bt-letra").forEach(function (b) { b.classList.toggle("sem-letra", !x); });
+        var nao = !x || !!x.instrumental;
+        semLetra(nao);
+        if (nao) fecharLetra();
       });
       if (letraAberta) pintarLetra();
     }
@@ -1256,7 +1266,7 @@
       setTimeout(function () { if (!letraAberta) painel.hidden = true; }, 300);
     }
     $$(".bt-letra").forEach(function (b) {
-      b.addEventListener("click", function (e) { e.stopPropagation(); if (letraAberta) fecharLetra(); else abrirLetra(); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (b.disabled) return; if (letraAberta) fecharLetra(); else abrirLetra(); });
     });
     $("#letra-voltar").onclick = fecharLetra;
     $("#letra-sinc").onclick = function () {
