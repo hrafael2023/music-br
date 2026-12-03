@@ -71,16 +71,21 @@ class Localizador:
         if not letra:
             return None, "letra não encontrada"
         # coletâneas (VA) não têm pasta de artista: ESTILO/--VA/ANO - DISCO
-        art = self.filho(letra["id"], [d["artista"]]) or letra
+        # o Drive pode ter duas pastas "iguais" do artista (enviar do Mac um nome com acento cria outra):
+        # procura o disco em todas, começando pela de nome exato
+        fs = self.subpastas(letra["id"])
+        arts = [x for x in fs if x["name"] == d["artista"]]
+        arts += [x for x in fs if x not in arts and norm(x["name"]) == norm(d["artista"])]
         nomes = ([f'{d["ano"]} - {d["disco"]}'] if d["ano"] else []) + [d["disco"]]
-        f = self.filho(art["id"], nomes)
-        if f:
-            return f, "ok"
         alvo = norm(d["disco"])
-        for x in self.subpastas(art["id"]):
-            n = norm(x["name"])
-            if n.endswith(alvo) and (not d["ano"] or n.startswith(str(d["ano"]))):
-                return x, "ok (aproximado)"
+        for art in arts or [letra]:
+            f = self.filho(art["id"], nomes)
+            if f:
+                return f, "ok"
+            for x in self.subpastas(art["id"]):
+                n = norm(x["name"])
+                if n.endswith(alvo) and (not d["ano"] or n.startswith(str(d["ano"]))):
+                    return x, "ok (aproximado)"
         return None, "disco não encontrado"
 
 

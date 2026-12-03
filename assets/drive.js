@@ -277,16 +277,29 @@
     return acharFilho(raiz, [d.letra]).then(function (letra) {
       if (!letra) return null;
       // coletâneas (VA) não têm pasta de artista: ESTILO/--VA/ANO - DISCO
-      return acharFilho(letra.id, [d.artista]).then(function (art) { return art || letra; });
-    }).then(function (art) {
-      if (!art) return null;
-      return acharFilho(art.id, nomesDisco).then(function (f) {
-        if (f) return f;
-        // último recurso: pasta do artista cujo nome termina com o nome do disco
-        var alvo = norm(d.disco);
-        return subpastas(art.id).then(function (fs) {
-          return fs.find(function (x) { var n = norm(x.name); return n.slice(-alvo.length) === alvo && (!d.ano || n.indexOf(String(d.ano)) === 0); }) || null;
-        });
+      // o Drive pode ter duas pastas "iguais" do artista (enviar do Mac um nome com acento cria outra):
+      // procura o disco em todas, começando pela de nome exato
+      var alvo = norm(d.artista);
+      return subpastas(letra.id).then(function (fs) {
+        var arts = fs.filter(function (x) { return x.name === d.artista; });
+        arts = arts.concat(fs.filter(function (x) { return arts.indexOf(x) < 0 && norm(x.name) === alvo; }));
+        return arts.length ? arts : [letra];
+      });
+    }).then(function (arts) {
+      if (!arts) return null;
+      return arts.reduce(function (p, art) {
+        return p.then(function (achou) { return achou || discoNaPasta(art, d, nomesDisco); });
+      }, Promise.resolve(null));
+    });
+  }
+
+  function discoNaPasta(art, d, nomesDisco) {
+    return acharFilho(art.id, nomesDisco).then(function (f) {
+      if (f) return f;
+      // último recurso: pasta do artista cujo nome termina com o nome do disco
+      var alvo = norm(d.disco);
+      return subpastas(art.id).then(function (fs) {
+        return fs.find(function (x) { var n = norm(x.name); return n.slice(-alvo.length) === alvo && (!d.ano || n.indexOf(String(d.ano)) === 0); }) || null;
       });
     });
   }

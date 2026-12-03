@@ -13,6 +13,7 @@ do disco continuar o mesmo mesmo que linhas sejam apagadas ou reordenadas.
 """
 import csv
 import hashlib
+import unicodedata
 import io
 import json
 import os
@@ -58,6 +59,10 @@ def main():
         base = hashlib.sha1(f"{estilo}|{artista}|{ano}|{disco}".lower().encode()).hexdigest()[:8]
         vistos[base] = vistos.get(base, 0) + 1
         did = base if vistos[base] == 1 else f"{base}-{vistos[base]}"
+        # o Mac grava acentos separados da letra (NFD); a planilha mistura as duas formas e o mesmo artista
+        # aparecia duas vezes no site. Os nomes vão compostos (NFC); o id acima segue com o texto original
+        # para não mudar links, playlists e o inventário.
+        estilo, letra, artista, disco = (unicodedata.normalize("NFC", x) for x in (estilo, letra, artista, disco))
         discos.append([did, estilo, letra, artista, inteiro(ano), disco, inteiro(n)])
 
     novo = {"colunas": ["id", "estilo", "letra", "artista", "ano", "disco", "musicas"], "discos": discos}
