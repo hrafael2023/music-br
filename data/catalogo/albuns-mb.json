@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-03T12:30:02Z",
+"gerado": "2026-12-03T12:56:34Z",
 "semente": 2026,
 "albuns": [
 {
@@ -273498,6 +273498,38 @@
 "ano_confere": false,
 "artista_mbid": "818125a2-661f-4b0d-9d4b-6599235c27d3"
 },
+"erro": null
+},
+{
+"disco_id": "531787d2",
+"artista": "Indira Castillo",
+"disco": "Pandora [EP]",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "eaed497d",
+"artista": "Mari Q Lima",
+"disco": "Aonde Aponta O Sentido",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "98716625",
+"artista": "Shitiago & Cofwed",
+"disco": "Modo Selvagem",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "a2122096",
+"artista": "Ugo Barra Limpa",
+"disco": "Diga Não",
+"ano": 2026,
+"mb": null,
 "erro": null
 }
 ],

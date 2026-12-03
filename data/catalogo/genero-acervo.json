@@ -43938,7 +43938,19 @@
 ],
 "estimativa": true,
 "mulheres": true
+},
+"Mari Q Lima": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Shitiago & Cofwed": {
+"genero": "desconhecido",
+"partes": [
+"desconhecido",
+"desconhecido"
+]
 }
 },
-"gerado": "2026-12-03T12:28:51Z"
+"gerado": "2026-12-03T12:56:25Z"
 }
