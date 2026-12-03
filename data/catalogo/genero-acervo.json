@@ -1,5 +1,4 @@
 {
-"gerado": "2026-11-30T23:18:08Z",
 "artistas": {
 "$ifrão": {
 "genero": "desconhecido"
@@ -43924,6 +43923,22 @@
 "Дельфин": {
 "genero": "feminino",
 "fonte": "musicbrainz"
+},
+"José Menezes": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Odette Ernest Dias & Elza Kazuko": {
+"genero": "feminino",
+"fonte": "partes",
+"partes": [
+"feminino",
+"feminino"
+],
+"estimativa": true,
+"mulheres": true
 }
-}
+},
+"gerado": "2026-12-03T12:28:51Z"
 }

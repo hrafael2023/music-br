@@ -1,5 +1,4 @@
 {
-"gerado": "2026-11-30T20:24:20Z",
 "artistas": {
 "14 Bis": {
 "wikidata": "Q4549932",
@@ -65250,6 +65249,38 @@
 "fonte": "musicbrainz-busca"
 },
 "Óoauêaí": null,
-"Última Noite": null
-}
+"Última Noite": null,
+"José Menezes": {
+"mbid": "08c8db2a-d8e3-4a96-b7ae-dfc72c7605c8",
+"nome": "José Menezes",
+"tipo": "Person",
+"pais": null,
+"genero_mb": "male",
+"area": "Pernambuco",
+"area_inicio": null,
+"inicio": null,
+"fim": null,
+"fonte": "musicbrainz-busca",
+"uf": "Pernambuco",
+"uf_via": "area-musicbrainz",
+"lugar": "Pernambuco"
+},
+"Madam Maya's Maison": null,
+"Natália Sarraff": null,
+"Odette Ernest Dias & Elza Kazuko": {
+"mbid": "d9158453-9949-451a-862d-612f8ffc3e58",
+"nome": "Odette Ernest Dias",
+"tipo": "Person",
+"pais": "BR",
+"genero_mb": "female",
+"area": "Brazil",
+"area_inicio": "Paris",
+"inicio": "1929-02-02",
+"fim": "2025-12-24",
+"fonte": "musicbrainz-busca",
+"parcial": "Odette Ernest Dias"
+},
+"Orquestra e Coro de Sal Daniel": null
+},
+"gerado": "2026-12-03T12:28:50Z"
 }

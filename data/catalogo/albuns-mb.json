@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-02T07:02:05Z",
+"gerado": "2026-12-03T12:30:02Z",
 "semente": 2026,
 "albuns": [
 {
@@ -12731,14 +12731,6 @@
 "ano": 2013,
 "mb": null,
 "erro": null
-},
-{
-"disco_id": "454115b1",
-"artista": "Amiri",
-"disco": "Antes, Depois [MIXTAPE]",
-"ano": 2014,
-"mb": null,
-"erro": "consulta falhou"
 },
 {
 "disco_id": "d32a9b57",
@@ -57627,30 +57619,6 @@
 "erro": null
 },
 {
-"disco_id": "09a587e5",
-"artista": "Conjunto de Xixa",
-"disco": "Conjunto de Xixa [EP]",
-"ano": 1965,
-"mb": null,
-"erro": "consulta falhou"
-},
-{
-"disco_id": "a54012ef",
-"artista": "Conjunto do Copacabana",
-"disco": "Meia Noite No Meia Noite",
-"ano": 1959,
-"mb": null,
-"erro": "consulta falhou"
-},
-{
-"disco_id": "e1a9cbfe",
-"artista": "Conjunto dos Anjos",
-"disco": "Dançando Com Os Anjos",
-"ano": 1963,
-"mb": null,
-"erro": "consulta falhou"
-},
-{
 "disco_id": "336cc2bc",
 "artista": "Conjunto e Côro Infantil CBS",
 "disco": "O Ritmo Jovem nas Cantigas de Roda",
@@ -57665,30 +57633,6 @@
 "ano": 1967,
 "mb": null,
 "erro": null
-},
-{
-"disco_id": "010deb59",
-"artista": "Conjunto Explosão Do Samba",
-"disco": "Boteco Do Samba",
-"ano": 1977,
-"mb": null,
-"erro": "consulta falhou"
-},
-{
-"disco_id": "5c733127",
-"artista": "Conjunto Farroupilha",
-"disco": "Gaucho",
-"ano": 1953,
-"mb": null,
-"erro": "consulta falhou"
-},
-{
-"disco_id": "031b6339",
-"artista": "Conjunto Farroupilha",
-"disco": "Gauchos na Cidade",
-"ano": 1960,
-"mb": null,
-"erro": "consulta falhou"
 },
 {
 "disco_id": "c05cfd24",
@@ -136781,14 +136725,6 @@
 "erro": null
 },
 {
-"disco_id": "5217899b",
-"artista": "Lucas Kastrup",
-"disco": "Maranhão Raiz",
-"ano": 2026,
-"mb": null,
-"erro": "consulta falhou"
-},
-{
 "disco_id": "fbd8910f",
 "artista": "Lucas Paiva",
 "disco": "Longe",
@@ -195987,14 +195923,6 @@
 "artista_mbid": "592a91ea-aa85-452a-8d10-e538c315765a"
 },
 "erro": null
-},
-{
-"disco_id": "3695a488",
-"artista": "Quarteto Em Cy",
-"disco": "Pedro Pedreiro [SINGLE]",
-"ano": 1965,
-"mb": null,
-"erro": "consulta falhou"
 },
 {
 "disco_id": "9e203e70",
@@ -273445,6 +273373,131 @@
 "disco": "Fases",
 "ano": 2026,
 "mb": null,
+"erro": null
+},
+{
+"disco_id": "454115b1",
+"artista": "Amiri",
+"disco": "Antes, Depois [MIXTAPE]",
+"ano": 2014,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "09a587e5",
+"artista": "Conjunto de Xixa",
+"disco": "Conjunto de Xixa [EP]",
+"ano": 1965,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "a54012ef",
+"artista": "Conjunto do Copacabana",
+"disco": "Meia Noite No Meia Noite",
+"ano": 1959,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "e1a9cbfe",
+"artista": "Conjunto dos Anjos",
+"disco": "Dançando Com Os Anjos",
+"ano": 1963,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "010deb59",
+"artista": "Conjunto Explosão Do Samba",
+"disco": "Boteco Do Samba",
+"ano": 1977,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "5c733127",
+"artista": "Conjunto Farroupilha",
+"disco": "Gaucho",
+"ano": 1953,
+"mb": {
+"mbid": "b405bf01-d539-49a3-8215-87f6aa5cf311",
+"titulo": "Gaúcho",
+"primeiro_lancamento": "1953",
+"tipo": "Album",
+"ano_confere": true,
+"artista_mbid": "31a66de7-fa3b-4b5e-96c5-dec0ed453910"
+},
+"erro": null
+},
+{
+"disco_id": "031b6339",
+"artista": "Conjunto Farroupilha",
+"disco": "Gauchos na Cidade",
+"ano": 1960,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "5217899b",
+"artista": "Lucas Kastrup",
+"disco": "Maranhão Raiz",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "3695a488",
+"artista": "Quarteto Em Cy",
+"disco": "Pedro Pedreiro [SINGLE]",
+"ano": 1965,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "9d5c74b3",
+"artista": "João Caetano",
+"disco": "João Caetano",
+"ano": 1982,
+"mb": {
+"mbid": "84fb7eba-e62f-438a-81cc-97be179a07f4",
+"titulo": "João Caetano",
+"primeiro_lancamento": "2016",
+"tipo": "EP",
+"ano_confere": false,
+"artista_mbid": "3564bffa-7105-460c-9b76-a496772cf69a"
+},
+"erro": null
+},
+{
+"disco_id": "0f77fcab",
+"artista": "José Menezes",
+"disco": "Para Ouvir, Dançar e... Amar",
+"ano": 1961,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "c4a8c8c9",
+"artista": "Odette Ernest Dias & Elza Kazuko",
+"disco": "Sarau Brasileiro",
+"ano": 1979,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "fb32d9bc",
+"artista": "Sergio Mendes",
+"disco": "In The Brazilian Bag",
+"ano": 1964,
+"mb": {
+"mbid": "d534313f-ac51-49a7-831b-78c08d88076e",
+"titulo": "In the Brazilian Bag",
+"primeiro_lancamento": null,
+"tipo": "Album",
+"ano_confere": false,
+"artista_mbid": "818125a2-661f-4b0d-9d4b-6599235c27d3"
+},
 "erro": null
 }
 ],

@@ -2,7 +2,8 @@ name: Atualizar catálogo
 
 # Lê a aba MUSICBR da planilha e regenera data/musicbr.json.
 # Depois lê no Drive as músicas dos discos novos (para a busca por música e as playlists),
-# se o segredo GOOGLE_CONTA_SERVICO (chave da conta de serviço, somente leitura) estiver cadastrado.
+# se o segredo GOOGLE_CONTA_SERVICO (chave da conta de serviço, somente leitura) estiver cadastrado,
+# e busca os dados dos artistas e discos novos no MusicBrainz e no Wikidata (consultas públicas, sem chave).
 # Só roda quando alguém pede: o "Buscar novas inserções" no site
 # ou o botão "Run workflow" na aba Actions. Não há agendamento.
 # Se algo mudou, faz commit — e o GitHub Pages publica sozinho.
@@ -39,6 +40,8 @@ jobs:
           printf '%s' "$CONTA_SERVICO" > "$RUNNER_TEMP/conta-servico.json"
           MUSICBR_CHAVE="$RUNNER_TEMP/conta-servico.json" python3 scripts/faixas_novas.py || echo "Falhou a leitura das músicas no Drive; o catálogo segue mesmo assim."
           rm -f "$RUNNER_TEMP/conta-servico.json"
+      - name: Dados dos artistas e discos novos (MusicBrainz e Wikidata)
+        run: python3 scripts/dados_novos.py || echo "Falhou a busca dos dados dos artistas e discos novos; fica para a próxima vez."
       - name: Commit se mudou
         run: |
           if git diff --quiet -- data; then echo "Nada novo na planilha."; exit 0; fi
