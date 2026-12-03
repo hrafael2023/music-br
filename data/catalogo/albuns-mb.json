@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-03T12:56:34Z",
+"gerado": "2026-12-03T16:43:37Z",
 "semente": 2026,
 "albuns": [
 {
@@ -273528,6 +273528,14 @@
 "disco_id": "a2122096",
 "artista": "Ugo Barra Limpa",
 "disco": "Diga Não",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "ce3d1a4f",
+"artista": "La Cokeluche",
+"disco": "Monstros & Monstros [EP]",
 "ano": 2026,
 "mb": null,
 "erro": null
