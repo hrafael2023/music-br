@@ -315,7 +315,7 @@ footer b { color: var(--tinta); font-weight: 600; }
   main { padding: 14px 12px 40px; }
   .painel-pad, .abertura { padding: 26px 18px; }
   .abertura { padding: 18px; }
-  .abertura p.sub { display: none; }
+  .abertura p.sub { font-size: 14px; margin: 0 0 14px; }
   .secao-topo { padding: 20px 18px 16px; }
   .aviso-drive { margin: 0 18px 18px; }
   .filtros { padding: 0 18px 14px; }
