@@ -415,9 +415,93 @@
    ],
    "ref": "p8et4hyh",
    "aviso": "Não há letras no acervo: o tema Belo Horizonte foi buscado só nos títulos das músicas. Artistas sem estado de origem conhecido ficaram de fora."
+  },
+  {
+   "id": "febre-e-remedio",
+   "titulo": "Febre e Remédio",
+   "descricao": "Dez músicas brasileiras com títulos que falam de doenças, febre, remédios e males do corpo.",
+   "pedido": "10 músicas sobre doenças",
+   "criada": "2026-12-04",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1GkQbrEIFoMeCyd9db5Ce0hCA9abKsj6z",
+     "disco": "056b0f14",
+     "titulo": "Disseram Que o Prédio Tá Todo Corroído e Vai Mesmo Cair Por Causa do Coronavírus (Parte 2)",
+     "artista": "Anselmo do São Carlos DJ",
+     "dur": 95
+    },
+    {
+     "arq": "1QCeaM-UtiFUYgulolo22VjQm6yLCwfnB",
+     "disco": "63162ed2",
+     "titulo": "Hospital psiquioátrico",
+     "artista": "Camburão & Arsenal",
+     "dur": 280
+    },
+    {
+     "arq": "1WE1SjOimIxFHVi1Lp7cErZpUdwC-wc1V",
+     "disco": "38bf65d5",
+     "titulo": "Vírus [Remix]",
+     "artista": "MV Bill",
+     "dur": 224
+    },
+    {
+     "arq": "18nvM16l-crL3GJ0jeoPlXLBPhpM_rden",
+     "disco": "3b7d43ba",
+     "titulo": "O Virus Do Ipiranga",
+     "artista": "Detrito Federal",
+     "dur": 196
+    },
+    {
+     "arq": "1yYPqUg8kp4LGa683P9A1JOicvSppllOp",
+     "disco": "d682b8c1",
+     "titulo": "A Doença Do Cazuza",
+     "artista": "Genival Lacerda & Lucio Mauro",
+     "dur": 254
+    },
+    {
+     "arq": "1fd2CH-LHLdjoCAQT877ng32lJTtWI4eq",
+     "disco": "ec02deac",
+     "titulo": "Remédios",
+     "artista": "Nação Zumbi",
+     "dur": 213
+    },
+    {
+     "arq": "1ZdoDK3_XZujMH-3E2qGdIWNSa29bMB7I",
+     "disco": "3575fd0e",
+     "titulo": "Remédios",
+     "artista": "Supercombo",
+     "dur": 152
+    },
+    {
+     "arq": "1njdodC5mutjmOBMF3U6TdlThrg6SEmUs",
+     "disco": "a2519029",
+     "titulo": "Enfermo",
+     "artista": "Kiko Loureiro",
+     "dur": 242
+    },
+    {
+     "arq": "1iPzXFHyoOlOw4n425J7tD4yI1-OmrXWH",
+     "disco": "992565d3",
+     "titulo": "Soldado Doente",
+     "artista": "ADL",
+     "dur": 239
+    },
+    {
+     "arq": "1wYs1Dkuv-TYvQkijBxdI6Qf2pf0rUj06",
+     "disco": "8d224aad",
+     "titulo": "O Vírus Do Peculato",
+     "artista": "DFC",
+     "dur": 88
+    }
+   ],
+   "ref": "46wu63zf",
+   "aviso": "Não há letras no acervo: o tema doenças foi buscado só nos nomes das músicas."
   }
  ],
- "atualizado": "2026-12-01T17:42:49Z",
+ "atualizado": "2026-12-04T00:20:07Z",
  "falhas": [
   {
    "ref": "hdn41of1",
