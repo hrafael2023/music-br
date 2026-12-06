@@ -43955,7 +43955,25 @@
 "genero": "feminino",
 "fonte": "nome (IBGE)",
 "estimativa": true
+},
+"João Gabriel": {
+"genero": "masculino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Julia Benford": {
+"genero": "feminino",
+"fonte": "nome (IBGE)",
+"estimativa": true
+},
+"Mãe que Dá Medo": {
+"genero": "feminino",
+"fonte": "nome (título)"
+},
+"Pra Gira Girar": {
+"genero": "grupo",
+"fonte": "musicbrainz"
 }
 },
-"gerado": "2026-12-03T16:43:35Z"
+"gerado": "2026-12-06T04:22:13Z"
 }

@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-03T16:43:37Z",
+"gerado": "2026-12-06T04:22:39Z",
 "semente": 2026,
 "albuns": [
 {
@@ -273536,6 +273536,38 @@
 "disco_id": "ce3d1a4f",
 "artista": "La Cokeluche",
 "disco": "Monstros & Monstros [EP]",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "3704a07d",
+"artista": "Pra Gira Girar",
+"disco": "Uma Celebração A Os Tincoãs",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "5d594461",
+"artista": "João Gabriel",
+"disco": "Tudo Enquanto",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "5773a768",
+"artista": "Julia Benford",
+"disco": "Retalho Carrossel",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "016ff715",
+"artista": "Mãe que Dá Medo",
+"disco": "Sweet Carpacio",
 "ano": 2026,
 "mb": null,
 "erro": null

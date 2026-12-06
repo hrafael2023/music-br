@@ -65283,7 +65283,33 @@
 "Orquestra e Coro de Sal Daniel": null,
 "Mari Q Lima": null,
 "Shitiago & Cofwed": null,
-"La Cokeluche": null
+"La Cokeluche": null,
+"João Gabriel": {
+"mbid": "ff1ddbf4-a57e-4179-a3a8-c615338f9455",
+"nome": "João Gabriel",
+"tipo": "Person",
+"pais": null,
+"genero_mb": null,
+"area": null,
+"area_inicio": null,
+"inicio": null,
+"fim": null,
+"fonte": "musicbrainz-busca"
 },
-"gerado": "2026-12-03T16:43:34Z"
+"Julia Benford": null,
+"Mãe que Dá Medo": null,
+"Pra Gira Girar": {
+"mbid": "0e01cf0c-b4fb-4c6c-8ea3-2607c9cd7317",
+"nome": "Pra Gira Girar",
+"tipo": "Group",
+"pais": "BR",
+"genero_mb": null,
+"area": "Brazil",
+"area_inicio": null,
+"inicio": null,
+"fim": null,
+"fonte": "musicbrainz-busca"
+}
+},
+"gerado": "2026-12-06T04:22:11Z"
 }
