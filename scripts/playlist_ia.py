@@ -16,7 +16,7 @@ import time
 from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from playlist import acervo, gravar_playlists, ler_playlists, montar  # noqa: E402
+from playlist import achar_discos, acervo, gravar_playlists, ler_playlists, montar  # noqa: E402
 
 MODELO = "claude-opus-5-5"
 
@@ -34,6 +34,12 @@ ESQUEMA = {
         "artistas": {"type": "array", "items": {"type": "string"}, "description": "só quando o pedido nomeia artistas"},
         "generos_artista": {"type": "array", "items": {"type": "string", "enum": ["feminino", "masculino", "grupo", "grupo_feminino", "misto", "com_mulheres"]},
                             "description": "gênero do artista; vazio = qualquer. Mulheres = feminino; vozes/participação feminina = com_mulheres"},
+        "discos": {"type": "array", "description": "só quando o pedido lista discos específicos (ou uma série com os discos listados)",
+                   "items": {"type": "object", "additionalProperties": False, "required": ["artista", "disco", "ano"],
+                             "properties": {"artista": {"type": "string"}, "disco": {"type": "string"},
+                                            "ano": {"type": "integer", "description": "0 se o pedido não disser"}}}},
+        "discos_inteiros": {"type": "boolean",
+                            "description": "true quando o pedido quer TODAS as músicas dos discos listados (ou não fala em quantidade)"},
         "palavras_titulo": {"type": "array", "items": {"type": "string"},
                             "description": "palavras procuradas no NOME da música (sem acento importar); use para temas"},
         "quantidade": {"type": "integer", "description": "número de músicas; 0 quando o pedido fala em duração"},
@@ -44,7 +50,7 @@ ESQUEMA = {
                   "description": "o que do pedido NÃO dá para atender com os dados disponíveis (vazio se tudo deu)"},
     },
     "required": ["titulo", "descricao", "ano_inicio", "ano_fim", "estados", "estilos", "artistas", "generos_artista",
-                 "palavras_titulo", "quantidade", "minutos", "max_por_artista", "ordem", "aviso"],
+                 "discos", "discos_inteiros", "palavras_titulo", "quantidade", "minutos", "max_por_artista", "ordem", "aviso"],
     "additionalProperties": False,
 }
 
@@ -64,9 +70,10 @@ def resumo_acervo(faixas):
 
 INSTRUCOES = """Você transforma pedidos de playlist em filtros para o acervo Music BR (música brasileira: MPB e rock brasileiro).
 
-Dados que existem por faixa: nome da música, artista, ano de lançamento do disco, estilo do disco (MPB ou ROCK-BRASIL), duração e, para parte dos artistas, o estado onde nasceu ou onde a banda se formou e o gênero do artista (feminino, masculino, grupo, grupo_feminino = banda só de mulheres, misto = dupla/parceria com homem e mulher). NÃO existem: letra, tema, gênero musical detalhado, humor/clima, compositor, popularidade.
+Dados que existem por faixa: nome da música, artista, disco, ano de lançamento do disco, estilo do disco (MPB ou ROCK-BRASIL), duração e, para parte dos artistas, o estado onde nasceu ou onde a banda se formou e o gênero do artista (feminino, masculino, grupo, grupo_feminino = banda só de mulheres, misto = dupla/parceria com homem e mulher). NÃO existem: letra, tema, gênero musical detalhado, humor/clima, compositor, popularidade.
 
 Como preencher:
+- Discos específicos: quando o pedido lista discos (ex.: "Djalma Corrêa – Baiafro (1978)"), ou uma série/coleção com os discos listados, preencha discos com artista, disco e ano de cada um, na ordem do pedido, copiando os nomes como vieram. Com discos preenchidos, deixe ano_inicio/ano_fim 0, estados, estilos, artistas, generos_artista e palavras_titulo vazios. discos_inteiros = true quando o pedido quer os discos completos ("todas as músicas", "os 11 discos", "a série") ou não fala em quantidade; aí quantidade e minutos = 0 e a ordem é a dos discos ("ano" só se o pedido pedir ordem cronológica). Se o pedido citar uma série sem listar os discos, não invente a lista: use palavras_titulo com o nome da série e explique no aviso.
 - Década: "anos 80" = 1980 a 1989. Sem período no pedido: 0 e 0.
 - Região: traduza para estados ("Nordeste" = os nove estados do Nordeste; "do Norte" = os sete do Norte).
 - Tema (ex.: "que falem de futebol"): não há letras; use palavras_titulo com 4 a 12 palavras típicas do tema que apareceriam no NOME de músicas (ex.: futebol, gol, bola, flamengo, maracanã, torcida, campeão), evitando palavras curtas que aparecem dentro de outras. Explique no aviso que o tema foi buscado só nos títulos.
@@ -110,7 +117,7 @@ def interpretar(pedido, contexto):
 
 
 def main():
-    pedido = (os.environ.get("PEDIDO") or "").strip()[:500]
+    pedido = (os.environ.get("PEDIDO") or "").strip()[:2000]
     ref = (os.environ.get("REF") or "").strip()[:40]
     if not pedido:
         raise SystemExit("PEDIDO vazio")
@@ -122,14 +129,23 @@ def main():
     except Exception as e:  # erro de rede, chave inválida, recusa...
         return registrar_falha(ref, pedido, f"Não consegui interpretar o pedido ({type(e).__name__}: {e}).")
     print("filtros:", json.dumps(f, ensure_ascii=False))
+    discos, faltam = achar_discos(f.get("discos") or []) if f.get("discos") else ([], [])
+    aviso = f["aviso"]
+    if faltam:
+        nomes = "; ".join(f"{x['artista']} – {x['disco']}" + (f" ({x['ano']})" if x.get("ano") else "") for x in faltam)
+        aviso = (aviso + " " if aviso else "") + f"Não estão no acervo: {nomes}."
+    if f.get("discos") and not discos:
+        return registrar_falha(ref, pedido, "Nenhum dos discos pedidos está no acervo. " + aviso)
+    inteiros = bool(discos) and bool(f.get("discos_inteiros"))
     a = SimpleNamespace(
-        titulo=f["titulo"] or "Playlist", descricao=f["descricao"], pedido=pedido, id=None, ref=ref, aviso=f["aviso"],
+        discos=discos or None, discos_inteiros=inteiros,
+        titulo=f["titulo"] or "Playlist", descricao=f["descricao"], pedido=pedido, id=None, ref=ref, aviso=aviso,
         anos=(f"{f['ano_inicio'] or 1900}-{f['ano_fim'] or 2100}" if (f["ano_inicio"] or f["ano_fim"]) else None),
         uf=",".join(f["estados"]) or None, estilo=",".join(f["estilos"]) or None,
         artista=",".join(f["artistas"]) or None, titulo_tem=None, palavras=f["palavras_titulo"] or None,
         genero=",".join(f.get("generos_artista") or []) or None,
         n=max(1, min(f["quantidade"] or 25, 100)), minutos=min(f["minutos"], 300) or None,
-        max_por_artista=max(1, f["max_por_artista"] or 1), ordem=f["ordem"], semente=None,
+        max_por_artista=(999 if discos else max(1, f["max_por_artista"] or 1)), ordem=f["ordem"], semente=None,
     )
     pl, total = montar(a)
     if not pl:

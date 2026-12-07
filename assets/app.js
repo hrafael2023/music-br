@@ -111,7 +111,7 @@
     var pls = DB.playlists.slice().reverse(); // mais novas primeiro
     app.innerHTML = '<section class="painel-box"><div class="secao-topo"><div><h2>' + n(pls.length) + (pls.length === 1 ? " Playlist" : " Playlists") + "</h2></div></div>" +
       '<form class="pl-criar" id="pl-criar" autocomplete="off"><label class="rotulo" for="pl-pedido">Criar playlist</label>' +
-      '<div class="pl-criar-linha"><textarea id="pl-pedido" rows="2" maxlength="500" placeholder="Peça do seu jeito. Ex.: 30 músicas dos anos 80 de artistas da Bahia; 45 minutos de rock brasileiro em ordem cronológica"></textarea>' +
+      '<div class="pl-criar-linha"><textarea id="pl-pedido" rows="2" maxlength="2000" placeholder="Peça do seu jeito. Ex.: 30 músicas dos anos 80 de artistas da Bahia; 45 minutos de rock brasileiro em ordem cronológica"></textarea>' +
       '<button type="submit" class="btn" id="pl-criar-btn">Criar</button></div>' +
       '<div id="pc-token-box" class="dlg-token" hidden><label>Token do GitHub <small>(o mesmo do botão de atualizar)</small>' +
       '<input id="pc-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label></div>' +

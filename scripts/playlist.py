@@ -11,6 +11,7 @@ Exemplos:
   python3 scripts/playlist.py --apagar anos-80
 """
 import argparse
+import difflib
 import glob
 import gzip
 import json
@@ -94,7 +95,7 @@ def acervo():
             d = discos.get(x["disco_id"])
             if not d:
                 continue  # disco saiu da planilha
-            for f in x.get("faixas") or []:
+            for pos, f in enumerate(x.get("faixas") or []):
                 if f.get("erro") or not f.get("id") or f["id"] in vistos:
                     continue
                 vistos.add(f["id"])
@@ -107,12 +108,52 @@ def acervo():
                     "ano": d.get("ano"), "estilo": d.get("estilo"), "uf": a.get("uf"),
                     "nascimento": a.get("nascimento"), "lugar": a.get("lugar"),
                     "genero": g.get("genero"), "mulheres": bool(g.get("mulheres")) or g.get("genero") in ("feminino", "grupo_feminino"),
+                    "ordem": (int(str(f.get("faixa")).split("/")[0]) if str(f.get("faixa") or "").split("/")[0].isdigit() else 999, pos),
                 })
     return faixas
 
 
+def _parecido(a, b, minimo):
+    a, b = norm(a), norm(b)
+    if not a or not b:
+        return False
+    return a == b or (min(len(a), len(b)) >= 4 and (a in b or b in a)) or difflib.SequenceMatcher(None, a, b).ratio() >= minimo
+
+
+def achar_discos(pedidos):
+    """pedidos: [{"artista", "disco", "ano"}] → (ids dos discos achados, na ordem pedida; pedidos não achados).
+    Acha pelo artista (aceita pequena diferença de grafia) e depois pelo nome do disco; se o nome não bater
+    (ex.: "MPBC" na lista, "Nelson Ayres" na planilha), aceita o único disco do artista naquele ano."""
+    cat = json.load(open(os.path.join(RAIZ, "data", "musicbr.json"), encoding="utf-8"))
+    discos = [dict(zip(cat["colunas"], l)) for l in cat["discos"]]
+    achados, faltam = [], []
+    for p in pedidos:
+        do_artista = [d for d in discos if _parecido(d["artista"], p.get("artista"), 0.85)]
+        ano = p.get("ano") or None
+        cand = [d for d in do_artista if _parecido(d["disco"], p.get("disco"), 0.8) and (not ano or d["ano"] in (None, ano))]
+        if not cand:
+            cand = [d for d in do_artista if _parecido(d["disco"], p.get("disco"), 0.8)]
+        if not cand and ano:
+            no_ano = [d for d in do_artista if d["ano"] == ano]
+            cand = no_ano if len(no_ano) == 1 else []
+        if cand and cand[0]["id"] not in achados:
+            achados.append(cand[0]["id"])
+        elif not cand:
+            faltam.append(p)
+    return achados, faltam
+
+
 def escolher(faixas, a):
     pool = faixas
+    discos = getattr(a, "discos", None)  # ids de discos pedidos (lista)
+    if discos:
+        ordem_disco = {d: i for i, d in enumerate(discos)}
+        pool = [f for f in pool if f["disco"] in ordem_disco]
+        if getattr(a, "discos_inteiros", False):  # todas as músicas, disco a disco, na ordem das faixas
+            out = sorted(pool, key=lambda f: (ordem_disco[f["disco"]], f["ordem"]))
+            if a.ordem == "ano":
+                out.sort(key=lambda f: (f["ano"] or 9999, ordem_disco[f["disco"]], f["ordem"]))
+            return out
     if a.anos:
         ini, _, fim = a.anos.partition("-")
         ini, fim = int(ini), int(fim or ini)
@@ -137,16 +178,18 @@ def escolher(faixas, a):
         pool = [f for f in pool if any(w in norm(f["titulo"]) for w in ws)]
     pool = [f for f in pool if f["dur"] and 60 <= f["dur"] <= 600]  # sem vinhetas nem faixas enormes
     random.Random(a.semente).shuffle(pool)
-    out, por_artista, por_disco, total = [], {}, set(), 0
+    # discos pedidos: reparte as músicas entre eles; sem discos pedidos: 1 música por disco
+    lim_disco = max(1, -(-a.n // len(discos))) if discos and not a.minutos else (3 if discos else 1)
+    out, por_artista, por_disco, total = [], {}, {}, 0
     for f in pool:
         k = norm(f["artista"])
-        if por_artista.get(k, 0) >= a.max_por_artista or f["disco"] in por_disco:
+        if por_artista.get(k, 0) >= a.max_por_artista or por_disco.get(f["disco"], 0) >= lim_disco:
             continue
         if a.minutos and total + f["dur"] > a.minutos * 60 + 90:
             continue
         out.append(f)
         por_artista[k] = por_artista.get(k, 0) + 1
-        por_disco.add(f["disco"])
+        por_disco[f["disco"]] = por_disco.get(f["disco"], 0) + 1
         total += f["dur"]
         if (a.minutos and total >= a.minutos * 60 - 60) or (not a.minutos and len(out) >= a.n):
             break
