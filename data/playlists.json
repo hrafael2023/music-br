@@ -499,9 +499,79 @@
    ],
    "ref": "46wu63zf",
    "aviso": "Não há letras no acervo: o tema doenças foi buscado só nos nomes das músicas."
+  },
+  {
+   "id": "serie-mpbc",
+   "titulo": "Série MPBC",
+   "descricao": "Faixas dos onze discos instrumentais da série MPBC, lançados entre 1978 e 1981.",
+   "pedido": "cria uma playlist com os 11 discos da serie MPBC. todos eles tem uma capa parecida. são eles:\nDjalma Corrêa – Baiafro (1978)\nMarcos Resende & Index – Festa Para Um Novo Rei (1978)\nNelson Ayres – MPBC (1978)\nNivaldo Ornelas – MPBC (1978)\nOctávio Burnier – Dança Infernal (1979)\nAécio Flávio & Quartezanato – Caminho da Barra (1980)\nLuiz Claudio Ramos – MPBC (1980)\nStênio Mendes – MPBC (1980)\nTúlio Mourão – Trilhos (1980)\nCélia Vaz – Mutação (1981)\nRobertinho Silva – MPBC (1981)",
+   "criada": "2026-12-07",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1-ZC3k28M872Dx5VVpJKbhPJm7TDwEuoN",
+     "disco": "600b688b",
+     "titulo": "Veranico de maio",
+     "artista": "Nelson Ayres",
+     "dur": 292
+    },
+    {
+     "arq": "1NjGDvOCHIMOkCf61O9Bwhzf68BCIvgqv",
+     "disco": "175ed23c",
+     "titulo": "Corsários",
+     "artista": "Marcos Resende & Index",
+     "dur": 462
+    },
+    {
+     "arq": "1O8Ch5qRygLlMK8VP41MiAgXFpu_tG3pr",
+     "disco": "c025a5fc",
+     "titulo": "Baião Do Acordar",
+     "artista": "Nivaldo Ornelas",
+     "dur": 303
+    },
+    {
+     "arq": "1k0iAWeWG9z-FWcsS_mPS6U7IsoFAEJBR",
+     "disco": "1b3d93ed",
+     "titulo": "O fio do pensamento",
+     "artista": "Luiz Claudio Ramos",
+     "dur": 191
+    },
+    {
+     "arq": "1qUJPqANuJ_p6WSabzWdtyzk-xKb6kTV4",
+     "disco": "956898cd",
+     "titulo": "Frevo de circo",
+     "artista": "Túlio Mourão",
+     "dur": 122
+    },
+    {
+     "arq": "1OMm4-NrRyCrxSuh4BPfPoRaRdDzFlbws",
+     "disco": "2402e03f",
+     "titulo": "Samba Da Ousadia",
+     "artista": "Djalma Correa",
+     "dur": 187
+    },
+    {
+     "arq": "1rMXPK8gDoi5065fbxgapAHjDg0vuF_nd",
+     "disco": "d68d538f",
+     "titulo": "Bionico",
+     "artista": "Robertinho Silva",
+     "dur": 322
+    },
+    {
+     "arq": "1-RJP0_ZB3wpR8ER6b6zcaoPDhG9Xvf1f",
+     "disco": "80d2b51c",
+     "titulo": "Prólogo",
+     "artista": "Célia Vaz",
+     "dur": 234
+    }
+   ],
+   "ref": "tw3qrsot",
+   "aviso": "Não há filtro por disco ou série; a playlist usa os artistas no período 1978-1981, o que pode incluir faixas de outros discos deles e não traz os álbuns inteiros. Só aparecem discos já inventariados no acervo."
   }
  ],
- "atualizado": "2026-12-04T00:20:07Z",
+ "atualizado": "2026-12-07T19:34:11Z",
  "falhas": [
   {
    "ref": "hdn41of1",
