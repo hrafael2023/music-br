@@ -65309,7 +65309,43 @@
 "inicio": null,
 "fim": null,
 "fonte": "musicbrainz-busca"
+},
+"Bloodhound": {
+"mbid": "1e9d1d7c-72c7-4abd-b386-cd6b263a0866",
+"nome": "Bloodhound",
+"tipo": "Group",
+"pais": null,
+"genero_mb": null,
+"area": "Denver",
+"area_inicio": null,
+"inicio": null,
+"fim": null,
+"fonte": "musicbrainz-busca"
+},
+"Octávio Burnier": {
+"mbid": "0e778446-f1a0-4a4a-b92f-2f88c8e98371",
+"nome": "Octavio Burnier",
+"tipo": "Person",
+"pais": "BR",
+"genero_mb": "male",
+"area": "Brazil",
+"area_inicio": null,
+"inicio": null,
+"fim": null,
+"fonte": "musicbrainz-busca"
+},
+"Stenio Mendes": {
+"mbid": "daa1049d-63f2-4bdc-b678-ccb0e9f1d1a8",
+"nome": "Stenio Mendes",
+"tipo": "Person",
+"pais": "BR",
+"genero_mb": "male",
+"area": "Brazil",
+"area_inicio": null,
+"inicio": null,
+"fim": null,
+"fonte": "musicbrainz-busca"
 }
 },
-"gerado": "2026-12-06T04:22:11Z"
+"gerado": "2026-12-08T22:51:09Z"
 }

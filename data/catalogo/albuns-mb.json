@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-06T04:22:39Z",
+"gerado": "2026-12-08T22:51:37Z",
 "semente": 2026,
 "albuns": [
 {
@@ -273568,6 +273568,45 @@
 "disco_id": "016ff715",
 "artista": "Mãe que Dá Medo",
 "disco": "Sweet Carpacio",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "eb936eb1",
+"artista": "Octávio Burnier",
+"disco": "Dança Infernal",
+"ano": 1979,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "03faca2b",
+"artista": "Stenio Mendes",
+"disco": "Stenio Mendes",
+"ano": 1980,
+"mb": {
+"mbid": "37d20cb6-6bfd-4d35-9653-f995a322ff7f",
+"titulo": "Stenio Mendes",
+"primeiro_lancamento": "1980",
+"tipo": "Album",
+"ano_confere": true,
+"artista_mbid": "daa1049d-63f2-4bdc-b678-ccb0e9f1d1a8"
+},
+"erro": null
+},
+{
+"disco_id": "b14d09e2",
+"artista": "Bloodhound",
+"disco": "Embrace The Caos",
+"ano": 2026,
+"mb": null,
+"erro": null
+},
+{
+"disco_id": "e0f6927c",
+"artista": "Cornucópia Desvairada",
+"disco": "Fogaréu",
 "ano": 2026,
 "mb": null,
 "erro": null
