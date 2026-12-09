@@ -1212,9 +1212,128 @@
     }
    ],
    "ref": "d14u5c1f"
+  },
+  {
+   "id": "caes-de-pernambuco",
+   "titulo": "Cães de Pernambuco",
+   "descricao": "15 músicas de artistas pernambucanos com cachorros no título.",
+   "pedido": "Playlist de 15 musicas que falem de cachorro com artistas de Pernambucano",
+   "criada": "2026-12-09",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1O8vDx4f16wuIRGoppJYRyhPke2JabpSK",
+     "disco": "5607b2a3",
+     "titulo": "Motivação Nordestina",
+     "artista": "Luiz Gonzaga",
+     "dur": 157
+    },
+    {
+     "arq": "1wXBhhXkkom3orADKCgqjXo66RaoDfC_X",
+     "disco": "86dee442",
+     "titulo": "Coração Bobo",
+     "artista": "Mombojó",
+     "dur": 248
+    },
+    {
+     "arq": "1AfOblzIf7FunmAHdTthEq3NfjEQSL4nx",
+     "disco": "a770c01d",
+     "titulo": "Crocodiloboy",
+     "artista": "Diomedes Chinaski",
+     "dur": 209
+    },
+    {
+     "arq": "1IgLRH9KpQqksFSb4wKC2WKha3jjSg2Yx",
+     "disco": "7d40560f",
+     "titulo": "Canção da Fé",
+     "artista": "Marinês",
+     "dur": 195
+    },
+    {
+     "arq": "1DBoCGzghVqQMC55AmGl78UJ-ScGa6JhV",
+     "disco": "d5b6f224",
+     "titulo": "Coracao de Estudante",
+     "artista": "Severino Araujo",
+     "dur": 139
+    },
+    {
+     "arq": "1fKdXFpTJVwe74_jH1eTZ8FA8saKwgwf9",
+     "disco": "7e74e1db",
+     "titulo": "Inquietação / Faceira / Aquarela",
+     "artista": "Dominguinhos",
+     "dur": 293
+    },
+    {
+     "arq": "1EnZsDLaB3bnzsn7_rWTxuTu31_-CxRW3",
+     "disco": "47883516",
+     "titulo": "Pout-Pourri: (Ao Vivo) Lixo Do Mangue / Enquanto O Mundo Explode / Da Lama Ao Caos / Refuse-Resist",
+     "artista": "Chico Science & Nação Zumbi",
+     "dur": 554
+    },
+    {
+     "arq": "1wQa_6gOD68-3OFq_Wo2Sqdl0HjUlEGvT",
+     "disco": "1c70812e",
+     "titulo": "Zé de Conceição",
+     "artista": "Heraldo do Monte",
+     "dur": 173
+    },
+    {
+     "arq": "1pm-5OiU6SjjKdJyP4A9ZS0NO_O-bu3eI",
+     "disco": "78f00bad",
+     "titulo": "Aos Donos Da Nacao",
+     "artista": "Bezerra da Silva",
+     "dur": 259
+    },
+    {
+     "arq": "1MLzmY901jDoHyhRkxkTVTVhr7XEHfOGk",
+     "disco": "d5537c8a",
+     "titulo": "Festa Do Palhoção",
+     "artista": "Anastácia",
+     "dur": 129
+    },
+    {
+     "arq": "1eOBwbMN-Qupnh9qTy_Wgsg_oNzHGkRQc",
+     "disco": "792a0c9b",
+     "titulo": "Não Tem Solução",
+     "artista": "Eduardo Conde",
+     "dur": 138
+    },
+    {
+     "arq": "1w_NEFQb65dCGLy-PKTqL7bweVU-X6y8P",
+     "disco": "7230931f",
+     "titulo": "Anunciação (Ao Vivo)",
+     "artista": "Alceu Valença",
+     "dur": 299
+    },
+    {
+     "arq": "1FnbPVyVriqVXWBoL8Tad4gI5eHVJBSxJ",
+     "disco": "5b43946c",
+     "titulo": "Caribenha Nação / Tuaregue Nagô",
+     "artista": "Lenine",
+     "dur": 215
+    },
+    {
+     "arq": "1oBT_2c3WiUI5NYl7_WXwu7hJuKskwvqO",
+     "disco": "2b820ece",
+     "titulo": "Não Tem Condição",
+     "artista": "Reginaldo Rossi",
+     "dur": 179
+    },
+    {
+     "arq": "1F55_r7MyM6uw-sZgCCTajT8oIOsWjSW_",
+     "disco": "f63ea444",
+     "titulo": "Esta é Minha Canção - Os Craques da Musica",
+     "artista": "Maestro Zézinho & Os Craques da Música",
+     "dur": 142
+    }
+   ],
+   "ref": "4qpaj6rh",
+   "aviso": "Não há letras no acervo: o tema cachorro foi buscado só nos títulos das músicas. O estado de origem é conhecido só para parte dos artistas; os sem essa informação ficaram de fora."
   }
  ],
- "atualizado": "2026-12-08T23:01:59Z",
+ "atualizado": "2026-12-09T00:11:24Z",
  "falhas": [
   {
    "ref": "hdn41of1",
