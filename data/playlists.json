@@ -1331,9 +1331,93 @@
    ],
    "ref": "4qpaj6rh",
    "aviso": "Não há letras no acervo: o tema cachorro foi buscado só nos títulos das músicas. O estado de origem é conhecido só para parte dos artistas; os sem essa informação ficaram de fora."
+  },
+  {
+   "id": "bichos-de-minas",
+   "titulo": "Bichos de Minas",
+   "descricao": "Dez músicas de artistas mineiros com nomes de animais no título.",
+   "pedido": "uma playlist de 10 musicas sobre animais de artistas mineiros",
+   "criada": "2026-12-10",
+   "capa": {
+    "tipo": "mosaico"
+   },
+   "faixas": [
+    {
+     "arq": "1qxSmMod_LJVp4lzzn_gaL6GzWs9hey8q",
+     "disco": "568526ed",
+     "titulo": "Conversando Com As Borboletas",
+     "artista": "Wando",
+     "dur": 209
+    },
+    {
+     "arq": "1H6Jc8QSMK7-jbqKayScWbkxTFKUgwwxW",
+     "disco": "1d45aca2",
+     "titulo": "Sabiá Lá Na Gaiola",
+     "artista": "Renato Motha & Patricia Lobato",
+     "dur": 223
+    },
+    {
+     "arq": "1Z0L2AMumVxmAmV3Xc9m0XtG3An21rOVg",
+     "disco": "09bd20b8",
+     "titulo": "Borboleta",
+     "artista": "Chico Amaral",
+     "dur": 394
+    },
+    {
+     "arq": "1Arqwmk9-346i5ty8LmXnncjoAiz6iI05",
+     "disco": "f9393d50",
+     "titulo": "Boi Soberano",
+     "artista": "Tião Carreiro & Pardinho",
+     "dur": 198
+    },
+    {
+     "arq": "1L3JpadN4d60XMkWXxRM6y4vMTJ8YRbIb",
+     "disco": "c43ae2d5",
+     "titulo": "Sabiá",
+     "artista": "Dercio Marques",
+     "dur": 92
+    },
+    {
+     "arq": "1cICk6JxKP7sGx3bdWsjVOIfElFm271Mg",
+     "disco": "c5aaa30e",
+     "titulo": "aboio do cantador izidoro",
+     "artista": "Teo Azevedo",
+     "dur": 221
+    },
+    {
+     "arq": "1xssL31bQ6c203vtp0HmHybhTLoTBX9eY",
+     "disco": "d422af16",
+     "titulo": "O Pássaro Canta Parecido Com a Música Que Fizemos (The Bird Sings Like the Songs We Made)",
+     "artista": "Sentidor",
+     "dur": 239
+    },
+    {
+     "arq": "1B_5W6fJL6FjwaLgZtFxUvvEzMufpQ9Lx",
+     "disco": "d7a17f95",
+     "titulo": "Peixe com coco",
+     "artista": "Clara Nunes",
+     "dur": 202
+    },
+    {
+     "arq": "1IpIy_Ixnmd63NbureVWN1qPs_bDWA86k",
+     "disco": "013f9210",
+     "titulo": "Projeto Beija-Flor",
+     "artista": "Dercio Marques & Doroty Marques",
+     "dur": 111
+    },
+    {
+     "arq": "1odlmpQ57-ooQbZnutEtOxdszAP7yyQJb",
+     "disco": "98bba8a2",
+     "titulo": "Sabiá",
+     "artista": "Zé Geraldo",
+     "dur": 220
+    }
+   ],
+   "ref": "292r60bn",
+   "aviso": "Não há letras no acervo: o tema animais foi buscado só nos títulos das músicas. Artistas sem estado de origem cadastrado ficaram de fora."
   }
  ],
- "atualizado": "2026-12-09T00:11:24Z",
+ "atualizado": "2026-12-10T20:33:03Z",
  "falhas": [
   {
    "ref": "hdn41of1",
